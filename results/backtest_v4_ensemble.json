@@ -1,0 +1,33 @@
+{
+ "ensemble": [
+  "base_tact",
+  "tact",
+  "base"
+ ],
+ "results": {
+  "mature_2016_2020": {
+   "lift": 2.23,
+   "lift_ci95": [
+    1.72,
+    2.84
+   ],
+   "size_neutral_lift": 2.38,
+   "auc": 0.63,
+   "crash_ratio": 2.55,
+   "months": 60,
+   "pos_stock_months": 1755
+  },
+  "full_2016_2022": {
+   "lift": 2.13,
+   "lift_ci95": [
+    1.6,
+    2.68
+   ],
+   "size_neutral_lift": 2.26,
+   "auc": 0.611,
+   "crash_ratio": 2.87,
+   "months": 84,
+   "pos_stock_months": 2083
+  }
+ }
+}

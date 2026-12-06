@@ -1,0 +1,19 @@
+# downloaded and intermediate data (rebuild with pipeline.sh; not redistributed)
+data/raw/
+data/interim/
+minute/wind_raw/
+minute/*.txt
+minute/wind_features.csv
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# latex build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.xdv
+report/*.synctex.gz

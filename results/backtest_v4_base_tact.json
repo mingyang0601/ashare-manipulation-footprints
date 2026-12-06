@@ -1,0 +1,142 @@
+{
+ "featset": "base_tact",
+ "features": [
+  "r20",
+  "r60",
+  "r120",
+  "xr60",
+  "r2_60",
+  "ivol60",
+  "turn20",
+  "turn_ratio",
+  "amihud60",
+  "lu20",
+  "lu60",
+  "close_high20",
+  "on_mean20",
+  "smooth60",
+  "ac1_60",
+  "pv_corr60",
+  "dd120",
+  "log_fmcap",
+  "log_price",
+  "hold_chg",
+  "hold_chg_prev",
+  "hold_dec_streak",
+  "n_lhb_3m",
+  "lhb_net_3m",
+  "turn_sum60",
+  "absorb60",
+  "shake20",
+  "pullback_lv60",
+  "lshadow20",
+  "ushadow20",
+  "amp20",
+  "osc60",
+  "heavydown20",
+  "chip_width90",
+  "profit_ratio",
+  "flatvol20",
+  "zhaban20",
+  "gapfade20",
+  "closehigh20x",
+  "lu_streak60",
+  "vspike20",
+  "ld60",
+  "relturn20"
+ ],
+ "train_pos": {
+  "2016": 652,
+  "2017": 832,
+  "2018": 1254,
+  "2019": 1423,
+  "2020": 1488,
+  "2021": 1563,
+  "2022": 1688,
+  "2023": 1804,
+  "2024": 2165,
+  "2025": 3401,
+  "2026": 3432
+ },
+ "results": {
+  "mature_2016_2020": {
+   "asof": {
+    "lift": 2.18,
+    "lift_ci95": [
+     1.73,
+     2.7
+    ],
+    "size_neutral_lift": 2.37,
+    "auc": 0.631,
+    "crash_ratio": 2.39,
+    "months": 60,
+    "pos_stock_months": 1755
+   },
+   "cv_case": {
+    "lift": 4.83,
+    "lift_ci95": [
+     4.11,
+     5.62
+    ],
+    "size_neutral_lift": 4.41,
+    "auc": 0.687,
+    "crash_ratio": 2.45,
+    "months": 60,
+    "pos_stock_months": 1755
+   }
+  },
+  "full_2016_2022": {
+   "asof": {
+    "lift": 2.08,
+    "lift_ci95": [
+     1.63,
+     2.56
+    ],
+    "size_neutral_lift": 2.26,
+    "auc": 0.611,
+    "crash_ratio": 2.67,
+    "months": 84,
+    "pos_stock_months": 2083
+   },
+   "cv_case": {
+    "lift": 4.6,
+    "lift_ci95": [
+     3.89,
+     5.36
+    ],
+    "size_neutral_lift": 4.12,
+    "auc": 0.685,
+    "crash_ratio": 2.03,
+    "months": 84,
+    "pos_stock_months": 2083
+   }
+  }
+ },
+ "mean_gain_share": {
+  "gapfade20": 0.159,
+  "n_lhb_3m": 0.0718,
+  "lu20": 0.0652,
+  "ld60": 0.0602,
+  "log_fmcap": 0.0504,
+  "r2_60": 0.0427,
+  "amihud60": 0.0411,
+  "pullback_lv60": 0.0382,
+  "log_price": 0.0363,
+  "heavydown20": 0.0304,
+  "lu_streak60": 0.0278,
+  "shake20": 0.0246,
+  "zhaban20": 0.0238,
+  "lu60": 0.023,
+  "lshadow20": 0.0209,
+  "hold_dec_streak": 0.0207,
+  "hold_chg": 0.0178,
+  "flatvol20": 0.0176,
+  "hold_chg_prev": 0.0164,
+  "r120": 0.0161,
+  "turn_ratio": 0.0159,
+  "ivol60": 0.0129,
+  "close_high20": 0.0119,
+  "turn_sum60": 0.0114,
+  "turn20": 0.0111
+ }
+}

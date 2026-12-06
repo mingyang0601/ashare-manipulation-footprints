@@ -1,0 +1,84 @@
+{
+ "cases_by_type": {
+  "短线型": 439,
+  "庄股型": 297,
+  "中间": 66
+ },
+ "pos_months_2016_2020": {
+  "庄股型": 1175,
+  "短线型": 529,
+  "中间": 51
+ },
+ "lift": {
+  "庄股型": {
+   "2016-2020": {
+    "lift": 2.71,
+    "ci95_cluster": [
+     2.12,
+     3.65
+    ],
+    "hits": 98,
+    "expected": 36.1,
+    "n_clusters": 73,
+    "crash_ratio": 2.5
+   },
+   "2016-2022": {
+    "lift": 2.44,
+    "ci95_cluster": [
+     1.88,
+     3.62
+    ],
+    "hits": 107,
+    "expected": 43.8,
+    "n_clusters": 76,
+    "crash_ratio": 2.78
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.77,
+    "ci95_cluster": [
+     2.16,
+     3.78
+    ],
+    "hits": 100,
+    "expected": 36.1,
+    "n_clusters": 73,
+    "crash_ratio": 2.48
+   }
+  },
+  "短线型": {
+   "2016-2020": {
+    "lift": 1.25,
+    "ci95_cluster": [
+     0.81,
+     4.67
+    ],
+    "hits": 19,
+    "expected": 15.2,
+    "n_clusters": 8,
+    "crash_ratio": 2.4
+   },
+   "2016-2022": {
+    "lift": 1.31,
+    "ci95_cluster": [
+     0.83,
+     5.13
+    ],
+    "hits": 20,
+    "expected": 15.3,
+    "n_clusters": 10,
+    "crash_ratio": 2.7
+   },
+   "2016-2020_size_neutral": {
+    "lift": 1.51,
+    "ci95_cluster": [
+     1.13,
+     4.03
+    ],
+    "hits": 23,
+    "expected": 15.2,
+    "n_clusters": 8,
+    "crash_ratio": 2.39
+   }
+  }
+ }
+}

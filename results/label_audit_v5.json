@@ -1,0 +1,47 @@
+{
+ "n_phase_rows": 1184,
+ "n_docs": 234,
+ "name_in_text": 0.997,
+ "evidence_quote_found": 0.844,
+ "start_date_in_text": 1.0,
+ "end_date_in_text": 0.99,
+ "all_four": 0.838,
+ "by_phase": {
+  "出货": {
+   "name_in_text": 1.0,
+   "evidence_in_text": 0.88,
+   "start_in_text": 1.0,
+   "end_in_text": 1.0
+  },
+  "建仓": {
+   "name_in_text": 1.0,
+   "evidence_in_text": 0.894,
+   "start_in_text": 1.0,
+   "end_in_text": 1.0
+  },
+  "打压": {
+   "name_in_text": 1.0,
+   "evidence_in_text": 0.923,
+   "start_in_text": 1.0,
+   "end_in_text": 1.0
+  },
+  "拉抬": {
+   "name_in_text": 1.0,
+   "evidence_in_text": 0.925,
+   "start_in_text": 1.0,
+   "end_in_text": 0.992
+  },
+  "整体": {
+   "name_in_text": 0.996,
+   "evidence_in_text": 0.805,
+   "start_in_text": 1.0,
+   "end_in_text": 0.987
+  },
+  "维持股价": {
+   "name_in_text": 1.0,
+   "evidence_in_text": 0.808,
+   "start_in_text": 1.0,
+   "end_in_text": 0.962
+  }
+ }
+}

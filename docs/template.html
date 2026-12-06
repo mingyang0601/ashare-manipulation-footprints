@@ -1,0 +1,1089 @@
+<title>A-Share Manipulation Footprints</title>
+<meta name="description" content="Phase-level labels from 25 years of Chinese enforcement records, an as-of detection model, and a direct test of whether any of it is worth money.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --panel: #f1f0ec; --code: #f1f0ec;
+  --ink: #0b0b0b; --ink-2: #52514e; --muted: #6b6a65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
+  --link: #256abf; --bar: #a9a8a1;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c8: #e34948; --div-mid: #f0efec;
+  --wash: 0.13; --area: 0.10;
+  --btn-bg: #0b0b0b; --btn-ink: #fcfcfb;
+  --shadow: 0 6px 24px rgba(11, 11, 11, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --panel: #232321; --code: #232321;
+    --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a9993;
+    --grid: #2c2c2a; --axis: #45453f; --border: rgba(255, 255, 255, 0.10);
+    --link: #6da7ec; --bar: #6f6e69;
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c8: #e66767; --div-mid: #383835;
+    --wash: 0.15; --area: 0.16;
+    --btn-bg: #f0efec; --btn-ink: #0d0d0d;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --panel: #232321; --code: #232321;
+  --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a9993;
+  --grid: #2c2c2a; --axis: #45453f; --border: rgba(255, 255, 255, 0.10);
+  --link: #6da7ec; --bar: #6f6e69;
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c8: #e66767; --div-mid: #383835;
+  --wash: 0.15; --area: 0.16;
+  --btn-bg: #f0efec; --btn-ink: #0d0d0d;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px; line-height: 1.6; font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap {
+  max-width: 940px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
+}
+@media (min-width: 640px) { .wrap { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); } }
+header.hero { padding: 64px 0 8px; }
+@media (max-width: 640px) { header.hero { padding-top: 36px; } }
+.eyebrow { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0.01em; margin: 0 0 14px; }
+h1 { font-size: clamp(30px, 5.2vw, 48px); line-height: 1.07; letter-spacing: -0.025em; font-weight: 680; margin: 0 0 16px; max-width: 18em; text-wrap: balance; }
+.dek { font-size: clamp(17px, 2.2vw, 19px); line-height: 1.55; color: var(--ink-2); margin: 0 0 18px; max-width: 40em; }
+.byline { font-size: 15px; margin: 0 0 22px; }
+.byline span { color: var(--ink-2); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 16px; border-radius: 10px;
+  font-size: 15px; font-weight: 560; text-decoration: none; border: 1px solid var(--border); color: var(--ink); background: var(--surface);
+}
+.btn:hover { text-decoration: none; border-color: var(--axis); }
+.btn.primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.note-line { font-size: 13.5px; color: var(--ink-2); margin: 0; max-width: none; }
+.repo-fallback { font-size: 14px; color: var(--ink-2); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 30px 0 0; padding: 12px 0; border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+nav.toc a { color: var(--ink-2); text-decoration: none; }
+nav.toc a:hover { color: var(--ink); text-decoration: underline; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 0; }
+@media (max-width: 880px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 15px; }
+.stat .k { font-size: 13px; font-weight: 500; color: var(--ink-2); margin: 0 0 6px; }
+.stat .v { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 8px; }
+.stat .d { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); margin: 0; }
+section { padding-top: 26px; }
+h2 { font-size: clamp(22px, 3vw, 27px); line-height: 1.2; letter-spacing: -0.018em; font-weight: 650; margin: 38px 0 12px; scroll-margin-top: 16px; text-wrap: balance; }
+h3 { font-size: 16px; line-height: 1.35; font-weight: 620; margin: 0 0 4px; }
+p { margin: 0 0 14px; max-width: 70ch; }
+.lead { font-size: 17px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 20px 12px; margin: 22px 0 18px; }
+@media (max-width: 640px) { .card { padding: 16px 14px 10px; border-radius: 12px; } }
+.card .sub { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; line-height: 1.5; max-width: none; }
+.chart { position: relative; width: 100%; border-radius: 6px; }
+.chart:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; gap: 22px; } }
+.panel-t { font-size: 14px; font-weight: 600; margin: 4px 0 2px; }
+.panel-s { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin: 2px 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { display: inline-block; flex: none; }
+.legend i.ln { width: 16px; height: 2px; border-radius: 1px; }
+.legend i.bx { width: 12px; height: 12px; border-radius: 3px; }
+.caption { font-size: 13px; color: var(--ink-2); line-height: 1.5; margin: 10px 0 4px; max-width: none; }
+details.data { margin: 8px 0 4px; font-size: 13px; }
+details.data summary { cursor: pointer; color: var(--ink-2); width: max-content; padding: 4px 0; }
+details.data summary:hover { color: var(--ink); }
+.tbl-wrap { overflow-x: auto; margin: 6px 0 4px; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; vertical-align: top; }
+.tbl th { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; }
+.tbl tr.em td { font-weight: 620; }
+.tbl tr.sep td { border-top: 1px solid var(--axis); }
+.tbl td.sub { padding-left: 16px; color: var(--ink-2); }
+#tb-early-ex td, #tb-early-ex th { white-space: nowrap; }
+.findings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 8px; }
+@media (max-width: 720px) { .findings { grid-template-columns: 1fr; } }
+.finding { border-top: 2px solid var(--ink); padding: 12px 0 2px; }
+.finding h3 { margin-bottom: 4px; }
+.finding p { font-size: 15px; color: var(--ink-2); margin: 0; }
+.finding p b { color: var(--ink); font-weight: 600; }
+.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .three { grid-template-columns: 1fr; } }
+.callout { background: var(--panel); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+.callout p { margin: 0 0 8px; }
+.callout p:last-child { margin: 0; }
+ul.clean { margin: 6px 0 14px; padding-left: 1.1em; max-width: 70ch; }
+ul.clean li { margin: 0 0 8px; }
+.pipe { display: grid; gap: 10px; margin: 18px 0 20px; }
+.pipe-row { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.step b { display: block; color: var(--ink); font-size: 15px; font-weight: 640; margin-bottom: 2px; }
+.step.hi { border-color: var(--c1); box-shadow: inset 0 0 0 1px var(--c1); }
+.arrow { position: relative; }
+.arrow::before { content: ""; position: absolute; left: 4px; right: 6px; top: 50%; height: 1px; background: var(--axis); }
+.arrow::after { content: ""; position: absolute; right: 4px; top: calc(50% - 4px); border: 4px solid transparent; border-left: 6px solid var(--axis); border-right: 0; }
+.pipe-cap { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 6px 0 2px; }
+@media (max-width: 720px) {
+  .pipe-row { grid-template-columns: 1fr; }
+  .arrow { height: 18px; }
+  .arrow::before { left: 50%; right: auto; top: 3px; bottom: 5px; width: 1px; height: auto; }
+  .arrow::after { left: calc(50% - 4px); right: auto; top: auto; bottom: 1px; border: 4px solid transparent; border-top: 6px solid var(--axis); border-bottom: 0; }
+}
+pre.code { background: var(--code); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 10px 0 16px; }
+code, pre.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+p code, li code { font-size: 0.9em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+.refs { font-size: 13.5px; color: var(--ink-2); padding-left: 1.2em; }
+.refs li { margin: 0 0 6px; }
+footer { margin: 48px 0 0; padding: 22px 0 48px; border-top: 1px solid var(--grid); font-size: 13.5px; color: var(--ink-2); }
+footer p { margin: 0 0 6px; max-width: none; }
+/* svg */
+svg { display: block; }
+svg text { font-family: inherit; }
+.ax { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lbl { fill: var(--ink-2); font-size: 12px; }
+.lbl-i { fill: var(--ink); font-size: 12px; font-weight: 560; }
+.val { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gl { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.base { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+.ref { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.wh { stroke-width: 2; stroke-linecap: round; }
+.cross { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
+.ring { stroke: var(--surface); stroke-width: 2; }
+.overlay { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+.hit { fill: transparent; cursor: default; outline: none; }
+.hit:focus-visible { stroke: var(--link); stroke-width: 1.5; }
+.shade { fill: var(--panel); }
+g.hot circle.dot { r: 6.5; }
+g.hot .wh { stroke-width: 3; }
+/* heatmap */
+.hm { display: grid; grid-template-columns: minmax(118px, 1.55fr) repeat(4, minmax(48px, 1fr)); gap: 2px; font-size: 13px; }
+.hm .h { font-size: 12px; color: var(--ink-2); padding: 0 2px 6px; text-align: center; line-height: 1.3; align-self: end; }
+.hm .h b { display: block; color: var(--ink); font-weight: 600; font-size: 13px; hyphens: manual; -webkit-hyphens: manual; }
+.hm .m { color: var(--ink); padding: 4px 10px 4px 0; line-height: 1.25; align-self: center; }
+.hm .c { border-radius: 4px; min-height: 36px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; font-weight: 400; }
+.hm .c.sig { font-weight: 650; }
+.hm .c:hover, .hm .c:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); outline: none; }
+.hm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12px; color: var(--ink-2); margin: 14px 0 2px; }
+.hm-ramp { width: 200px; max-width: 46vw; height: 8px; border-radius: 4px; }
+.hm-scale { display: flex; flex-direction: column; gap: 3px; }
+.hm-ticks { display: flex; justify-content: space-between; width: 200px; max-width: 46vw; font-variant-numeric: tabular-nums; }
+/* tooltip */
+.tip { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 9px; padding: 8px 11px 9px; font-size: 12.5px; line-height: 1.45; max-width: 290px; }
+.tip[hidden] { display: none; }
+.tip-h { color: var(--ink-2); font-size: 12px; margin: 0 0 4px; }
+.tip-r { display: flex; align-items: center; gap: 8px; }
+.tip-r strong { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip-l { color: var(--ink-2); }
+.tip-k { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tip-k.bx { height: 10px; width: 10px; border-radius: 2px; }
+.tip-n { color: var(--ink-2); margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--grid); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Independent research · November 2026</p>
+  <h1>Footprints of Manipulation in China’s A-Share Market</h1>
+  <p class="dek">I turned 25 years of Chinese regulators’ penalty decisions into 1,170 dated, phase-level labels, measured what each phase of a manipulation scheme looks like in daily market data, and tested whether a model can flag schemes before regulators act, and whether that is worth anything to an investor.</p>
+  <p class="byline">Mingyang (Alex) Chen <span>· Emory University</span></p>
+  <div class="actions">
+    <a class="btn primary" href="ashare-manipulation-footprints.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5.3h3.4M6 8.5h4.5M6 11h4.5"/></svg>
+      Read the report (PDF, 9 pages)</a>
+    <a class="btn" data-repo href="#" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>
+      Code, labels and results</a>
+    <span class="repo-fallback" data-repo-fallback>Open-source repository: <code>ashare-manipulation-footprints</code> (code MIT, labels CC BY 4.0)</span>
+  </div>
+  <p class="note-line">No scores or lists for currently traded stocks are published. Nothing here is investment advice.</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><p class="k">Labelled dataset</p><p class="v">1,170</p><p class="d">dated, phase-level labels on 704 stocks from 231 penalty decisions (2001–2026), extracted by an LLM and audited by hand</p></div>
+    <div class="stat" role="listitem"><p class="k">Detection, out of sample</p><p class="v">2.23×</p><p class="d">the random rate of later-penalised stocks in the model’s top 100, 2016–2020 (95% CI 1.60–3.17); about 1.8× after model selection</p></div>
+    <div class="stat" role="listitem"><p class="k">Following the “dealer”</p><p class="v">−16.1%</p><p class="d">a year from buying the highest-scoring small caps, against their size band (Newey–West <i>t</i> = −7.3)</p></div>
+    <div class="stat" role="listitem"><p class="k">Label lag</p><p class="v">4–5 yrs</p><p class="d">median wait from the end of a scheme to its penalty, for decisions published in 2023–24</p></div>
+  </div>
+  <nav class="toc" aria-label="On this page">
+    <a href="#question">Question</a><a href="#data">Data</a><a href="#case">One scheme</a><a href="#footprints">Footprints</a><a href="#detection">Detection</a><a href="#signals">Two signals</a><a href="#value">Investor value</a><a href="#uses">Uses</a><a href="#labels">Label supply</a><a href="#next">Next</a><a href="#code">Code</a>
+  </nav>
+</header>
+
+<main>
+<section id="question">
+  <h2>The question</h2>
+  <p class="lead">In A-share slang a <i>zhuang</i> stock (庄股) is one controlled by a “dealer” who quietly builds a position, pushes the price up with coordinated trading, then sells into the buyers it attracted. Retail-heavy trading, thinly held small caps and daily price limits make the pattern common: the China Securities Regulatory Commission (CSRC) handled 85 manipulation cases in 2025 alone (<a href="https://www.cls.cn/detail/2347509" target="_blank" rel="noopener">CSRC 2025 enforcement summary, via Cailian Press</a>).</p>
+  <p>Every penalty decision is published, and most say exactly what happened: the accounts’ share of volume, the dates of each phase, the order types used. That turns a folk theory into a falsifiable question. Using only information available at the time, can a model flag the stocks that regulators will later find were manipulated, at what rate compared with chance, and is that worth anything to an investor?</p>
+  <p>Earlier machine-learning work on CSRC cases trains on a few years of cases with balanced samples and reports accuracy. Here the labels are <b>phase-level</b> and span 2001–2026; every model is trained <b>as of</b> the date it would have been used; performance is measured against the <b>true base rate</b> (under 1% of stock-months); and the score is <b>decomposed</b> against known return anomalies before any claim about value.</p>
+</section>
+
+<section id="data">
+  <h2>From penalty decisions to labels</h2>
+  <div class="pipe" aria-label="Pipeline">
+    <p class="pipe-cap">Labels</p>
+    <div class="pipe-row">
+      <div class="step"><b>5,191 decisions</b>every penalty published by the CSRC and its 36 regional bureaus</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step"><b>283 cite manipulation</b>filtered on the Securities Law’s manipulation articles (1998, 2005, 2019)</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step"><b>LLM extraction</b>stock, phase, exact dates, methods and an evidence quote, under a fixed schema</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step hi"><b>1,170 phase labels</b>704 stocks, 231 decisions; names mapped to codes with a dated name history</div>
+    </div>
+    <p class="pipe-cap">Market data and models</p>
+    <div class="pipe-row">
+      <div class="step"><b>Daily bars 2007–2026</b>about 5,500 stocks, from public quote services</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step"><b>Holders and attention</b>shareholder counts, Dragon-Tiger list, top-10 holders, pledges, lock-ups</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step"><b>Month-end features</b>763,628 stock-months, each from data available at that date</div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="step hi"><b>As-of models</b>retrained every year on cases already published; scored at the true base rate</div>
+    </div>
+  </div>
+  <p><b>Audit.</b> Programmatic checks on every extracted window found the stock name in the source text 99.7% of the time, the start date 100% and the end date 99.0%. In a stratified random sample read by hand, the stock was right 26 of 26 times and the dates and phase 24 of 26 (95% CI 0.76–0.98). Both misses are windows drawn too wide, which dilutes signal rather than inventing it. No personal names are kept.</p>
+</section>
+
+<section id="case">
+  <h2>What one scheme looks like</h2>
+  <div class="card">
+    <h3>One penalised scheme, phase by phase</h3>
+    <p class="sub">603031.SH, June–December 2018 (CSRC decision published 24 March 2022). Shaded phases use the regulator’s dates.</p>
+    <div class="legend" id="lg-case"></div>
+    <div class="chart" id="ch-case" aria-label="Case study chart"></div>
+    <p class="caption">Top: closing price, rebased to 100 on 15 June 2018. Bottom: daily turnover, % of float. The accounts built a position of 11% of the float while the price drifted; the pump lifted it by a third in 12 trading days; selling began with two limit-down sessions and was complete by 1 November, on turnover of 16–19% of the float a day. A stock named in a decision does not imply wrongdoing by the listed company, which is usually not a party to the case.</p>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-case"></div></details>
+  </div>
+</section>
+
+<section id="footprints">
+  <h2>Footprints of each phase</h2>
+  <p>For every labelled window I compute the same statistics for <i>all</i> stocks over exactly the same trading days and report where the penalised stock ranks among same-size peers: 0.5 means no different. Intervals resample whole decisions, because one scheme contributes many correlated windows.</p>
+  <div class="card">
+    <h3>Where penalised stocks rank against same-size peers</h3>
+    <p class="sub">Percentile over the exact phase window. Bold where the 95% interval excludes 0.5; hover or focus a cell for its interval and definition.</p>
+    <div class="chart" id="ch-fp"></div>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-fp"></div></details>
+  </div>
+  <div class="findings three">
+    <div class="finding"><h3>Distribution is the clearest</h3><p>Prices fall (<b>0.21</b>) on turnover about <b>four times</b> the stock’s own norm, with high-volume down days (<b>0.74</b>) and long upper shadows.</p></div>
+    <div class="finding"><h3>Pumps are short and violent</h3><p>Median length one trading day: wide intraday ranges (<b>0.80</b>), turnover surges (<b>0.76</b>) and long lower shadows (<b>0.71</b>), the trace of intraday dips bought back.</p></div>
+    <div class="finding"><h3>Accumulation is not the folk picture</h3><p><b>77%</b> of accumulation windows rise, and the “heavy volume in a narrow range” signature traders look for is <i>below</i> average (<b>0.36</b>). Schemes build positions by buying aggressively.</p></div>
+  </div>
+  <p>Daily bars also identify some <i>methods</i>. Where a decision cites limit-up locking, the share of limit-up days sits at the 0.76 percentile (0.52 in other cases); closing-auction pumping shows up as closes at the high (0.59 versus 0.52). Wash trading barely registers (0.60 versus 0.55) and spoofing not at all: both need order-level data.</p>
+</section>
+
+<section id="detection">
+  <h2>Can it be flagged before regulators act?</h2>
+  <p>Each year from 2016, LightGBM models are retrained on all earlier months, using as positives only the cases <i>published</i> before that year, and score every stock at each month-end. The headline metric is <b>lift</b>: the share of later-penalised stock-months among the model’s top 100, divided by their share in the whole cross-section.</p>
+  <div class="card">
+    <h3>Out-of-sample detection by test year</h3>
+    <p class="sub">Lift of the top 100 over random selection (1×). Dots are estimates, bars 95% intervals from resampling whole decisions.</p>
+    <div class="chart" id="ch-year"></div>
+    <p class="caption">Every year with complete labels has an estimate above 1×. 2021–22 have too few labelled cases yet to say anything: penalties arrive years later (see <a href="#labels">label supply</a>).</p>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-year"></div></details>
+  </div>
+  <div class="findings">
+    <div class="finding"><h3>About 1.8× is the honest number</h3><p>The reported ensemble was the best of eleven variants on 2016–18. On 2019–20, after that choice, it scores <b>1.83×</b> (CI 1.11–3.58), in line with the median variant (1.79×).</p></div>
+    <div class="finding"><h3>Not just takeover stocks</h3><p>Smooth, one-way price paths also come from tender offers and restructurings. Dropping stock-months with long suspensions or one-price limit-ups leaves <b>2.13×</b> (CI 1.52–3.12).</p></div>
+    <div class="finding"><h3>Slow schemes, not one-day ones</h3><p>Multi-day “control” schemes: <b>2.71×</b> (CI 2.04–3.61). One-day pumps, spoofing and scalping: 1.25× (CI 0.71–4.48), not detectable at this sample size.</p></div>
+    <div class="finding"><h3>Low in absolute terms</h3><p>About <b>1.9%</b> of top-50 stock-months fell inside a later-penalised scheme, against 0.9% overall. A high score is a reason to look closer, never a finding.</p></div>
+  </div>
+  <div class="card">
+    <h3>How early? Schemes flagged while they were running</h3>
+    <p class="sub">Later-penalised schemes active in 2016–2020: the share that were in the model’s top 100 at the end of at least one month in which the scheme was active, against the share expected by chance.</p>
+    <div class="legend" id="lg-early"></div>
+    <div class="chart" id="ch-early"></div>
+    <p class="caption" id="cap-early"></p>
+    <div class="tbl-wrap" id="tb-early-ex"></div>
+    <p class="caption">For each year 2016–2020, the scheme flagged earliest in that year. Names as written in the decisions. A stock named in a decision does not imply wrongdoing by the listed company, which is usually not a party to the case.</p>
+  </div>
+  <details class="data"><summary>All eleven variants tried</summary>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Feature set</th><th>2016–18</th><th>2019–20</th><th>2016–20 [95% CI]</th><th>Size-neutral</th></tr></thead>
+      <tbody>
+        <tr><td>Price/volume, holders, Dragon-Tiger list (base)</td><td>2.48</td><td>1.79</td><td>2.14 [1.63, 2.89]</td><td>2.23</td></tr>
+        <tr><td>Base + manipulation footprints</td><td>2.40</td><td>1.95</td><td>2.18 [1.63, 3.02]</td><td>2.37</td></tr>
+        <tr><td>Footprints + size only</td><td>2.36</td><td>1.49</td><td>1.93 [1.40, 2.72]</td><td>2.04</td></tr>
+        <tr><td>Without smoothness/autocorrelation, + control data</td><td>1.91</td><td>1.79</td><td>1.85 [1.24, 2.85]</td><td>1.84</td></tr>
+        <tr><td>Without smoothness/autocorrelation</td><td>1.80</td><td>1.68</td><td>1.74 [1.31, 2.41]</td><td>2.14</td></tr>
+        <tr><td>All features + control data</td><td>1.88</td><td>1.72</td><td>1.80 [1.13, 2.81]</td><td>2.08</td></tr>
+        <tr class="em"><td>Three-model ensemble (reported)</td><td>2.63</td><td>1.83</td><td>2.23 [1.60, 3.17]</td><td>2.38</td></tr>
+        <tr><td>Four other ensembles</td><td>2.29–2.40</td><td>1.41–1.95</td><td>1.87–2.18</td><td>2.08–2.37</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">2016–18 is the window on which the reported ensemble was chosen; 2019–20 comes after that choice.</p>
+  </details>
+</section>
+
+<section id="signals">
+  <h2>Two signals inside one score</h2>
+  <p>Each month I regress the score on seven known anomalies (short-term reversal, recent limit-ups, idiosyncratic volatility, turnover level and change, illiquidity and size) and evaluate the fitted part and the residual as separate scores.</p>
+  <div class="card">
+    <h3>The two parts do different jobs</h3>
+    <p class="sub">2016–2020. Ratios to random selection; 1× = no information.</p>
+    <div class="two">
+      <div><p class="panel-t">Finds later-penalised stocks</p><p class="panel-s">Lift of the top 100, with 95% interval</p><div class="chart" id="ch-dec-a"></div></div>
+      <div><p class="panel-t">Predicts crashes</p><p class="panel-s">Top 100 falling over 30% within 3 months, vs all stocks</p><div class="chart" id="ch-dec-b"></div></div>
+    </div>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-dec"></div></details>
+  </div>
+  <p>The <b>known-factor part</b> flags violent, lottery-like stocks: it predicts crashes but is a weak detector. The <b>manipulation-specific part</b> picks a quieter set of stocks (on average 7 of its top 100 overlap the full score’s each month), finds later-penalised schemes better (2.40× in 2019–20 alone) and says little about crashes.</p>
+</section>
+
+<section id="value">
+  <h2>Is it worth anything to an investor?</h2>
+  <p>Portfolios are formed at each month-end from January 2016 and held for one month, equal-weighted, net of 0.35% round-trip costs, against the equal-weighted return of the same size band (small caps: float-cap rank 1,801–3,800). The minimum detectable effect (MDE) is the smallest annual effect detectable with 80% power at 5% significance.</p>
+  <div class="card">
+    <h3>Following the dealer loses; avoiding helps only for known reasons</h3>
+    <p class="sub">Cumulative return in excess of the small-cap band, net of costs, January 2016 to November 2026.</p>
+    <div class="legend" id="lg-value"></div>
+    <div class="two">
+      <div><p class="panel-t">Buy the top 10%</p><div class="chart" id="ch-buy"></div></div>
+      <div><p class="panel-t">Hold the band without its top 10%</p><div class="chart" id="ch-avoid"></div></div>
+    </div>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-value"></div></details>
+  </div>
+  <div class="findings three">
+    <div class="finding"><h3>Following loses, in every phase</h3><p>Buying the top 10% loses <b>16.1% a year</b> (<i>t</i> = −7.3). By phase profile, from −8% (distribution) to −26% (pump) a year, consistent with retail investors being the counterparty to these schemes.</p></div>
+    <div class="finding"><h3>Avoiding helps a little, for known reasons</h3><p>Dropping the top 10% adds <b>0.90% a year</b> (<i>t</i> = 3.7) and trims limit-down exposure (6.5% vs 7.0% of holdings a month). Dropping on the manipulation-specific part alone <i>loses</i> 0.66% a year: the gain is reversal, lottery and turnover avoidance, which needs no manipulation model.</p></div>
+    <div class="finding"><h3>Shorting is not a realistic use</h3><p>Securities lending for these names is scarce, was tightened further in 2023–24, and limit-up squeezes make short positions fragile.</p></div>
+  </div>
+  <div class="callout"><p><b>Bottom line.</b> The model is a detection tool, useful for due diligence, surveillance and investor protection, not a source of alpha.</p></div>
+  <details class="data"><summary>Full results table</summary>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Portfolio</th><th>Excess, %/yr</th><th><i>t</i> (NW)</th><th>MDE, %/yr</th><th>Months positive</th></tr></thead>
+      <tbody>
+        <tr><td>Small caps, exclude top 10%</td><td>+0.90</td><td>3.66</td><td>0.69</td><td>61%</td></tr>
+        <tr><td class="sub">2016–2020</td><td>+0.64</td><td>2.19</td><td>0.82</td><td>62%</td></tr>
+        <tr><td class="sub">2021–2026</td><td>+1.12</td><td>3.01</td><td>1.04</td><td>60%</td></tr>
+        <tr><td>Mid caps, exclude top 10%</td><td>+0.30</td><td>0.95</td><td>0.88</td><td>50%</td></tr>
+        <tr><td>Small caps, exclude top 10% of the manipulation-specific part</td><td>−0.66</td><td>−4.44</td><td>0.41</td><td>32%</td></tr>
+        <tr class="sep"><td>Small caps, buy top 10% (“follow the dealer”)</td><td>−16.1</td><td>−7.26</td><td>6.2</td><td>23%</td></tr>
+        <tr><td class="sub">by pump profile</td><td>−25.5</td><td>−6.89</td><td>10.4</td><td>22%</td></tr>
+        <tr><td class="sub">by limit-up profile</td><td>−18.3</td><td>−9.20</td><td>5.6</td><td>21%</td></tr>
+        <tr><td class="sub">by distribution profile</td><td>−8.0</td><td>−3.35</td><td>6.7</td><td>34%</td></tr>
+        <tr><td class="sub">by textbook-accumulation profile</td><td>−11.1</td><td>−5.48</td><td>5.7</td><td>30%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Formation months 2016-01 to 2026-10 (130 months; the last holding period is cut off at the end of the data, 6 November 2026). Newey–West <i>t</i> with 3 lags. Mid caps: float-cap rank 801–1,800.</p>
+  </details>
+</section>
+
+<section id="uses">
+  <h2>What it is useful for</h2>
+  <div class="findings three">
+    <div class="finding"><h3>A risk screen</h3><p>The model’s top 100 fall more than 30% within three months at <b>2.55×</b> the market rate. Dropping the top 10% from a small-cap portfolio trims next-month limit-down exposure from 7.0% to <b>6.5%</b> of holdings; the dropped group’s rate is 11.8%.</p></div>
+    <div class="finding"><h3>Early warning</h3><p>For surveillance and due diligence: <b>24%</b> of later-penalised schemes were flagged while running (15% by chance), and <b>37%</b> of multi-day control schemes (21%), a median 4.7 years before the penalty.</p></div>
+    <div class="finding"><h3>A labelled dataset</h3><p><b>1,170</b> dated phase labels with a data card, the extraction prompt and an audit, under CC BY 4.0: a base for intraday tests, better models or comparisons with other markets.</p></div>
+  </div>
+  <p>What it is not: a list of stocks to buy, short or accuse. With a hit rate of about 2%, a high score is a reason to look closer, never a finding.</p>
+</section>
+
+<section id="labels">
+  <h2>The binding constraint is the label supply</h2>
+  <div class="card">
+    <h3>Penalties are arriving later</h3>
+    <p class="sub">Years from the end of a scheme to its published decision, by year published: median and interquartile range.</p>
+    <div class="chart" id="ch-lag"></div>
+    <details class="data"><summary>Show data</summary><div class="tbl-wrap" id="tb-lag"></div></details>
+  </div>
+  <p>Decisions published in 2023–24 arrived a median 4.3–4.6 years after the scheme ended; of schemes that ended in 2018–19, 51% were published more than four years later. Since 2025 most decisions also stop naming the stock (4 of 16 manipulation decisions in 2025). The labelled record therefore effectively stops around 2020: later years cannot yet be evaluated, and every hit rate on this page is a lower bound.</p>
+</section>
+
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul class="clean">
+    <li><b>Only penalised, named schemes are labelled</b>, so measured precision is a lower bound and recent years are incomplete.</li>
+    <li><b>Daily data only.</b> Wash trading and spoofing need order-level data. Free 5-minute bars start between 2019 and 2021 and cover few labelled windows.</li>
+    <li><b>Monthly scoring</b> misses schemes that start and end within a month, the same gap seen in the short-scheme results.</li>
+    <li><b>Look-ahead in the analysis, not the models.</b> The ensemble was chosen after seeing 2016–2020 results (the 2019–20 check bounds this), and the phase profiles in the by-phase portfolio rows were defined from footprints measured on all years.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>What comes next</h2>
+  <ul class="clean">
+    <li><b>A registered forward test.</b> Scores for October 2026 were frozen on 23 November 2026, with a SHA-256 hash recorded before any later prices were seen. Limit-event calibration and crash rates will be checked in February 2027 and later penalties by the end of 2029, and reported in aggregate whatever they show.</li>
+    <li><b>Faster labels.</b> The exchanges’ weekly supervision bulletins and listed companies’ investigation notices are much faster than penalty decisions and could cover 2021 onward, though regulatory attention itself changes trading in the targeted stocks.</li>
+    <li><b>Intraday data</b> to test what daily bars cannot see: closing-auction pumps, wash trades, limit-up locking.</li>
+    <li><b>A cross-market comparison.</b> The same pipeline applied to U.S. SEC trading suspensions, to ask how price limits and short-sale access change where manipulation leaves its trace.</li>
+  </ul>
+</section>
+
+<section id="use">
+  <h2>Responsible use</h2>
+  <div class="callout">
+    <p>This project publishes methods, code, labels derived from public penalty decisions, and aggregate results. It does <b>not</b> publish scores or lists for currently traded stocks: at a 2% hit rate such a list would mislabel the other 98%, and flagging listed companies as likely manipulated can mislead investors and damage reputations.</p>
+    <p>A stock appearing in a penalty decision does not imply wrongdoing by the listed company, which is usually not a party to the case. No personal names are stored. Nothing here is investment advice.</p>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Code and reproduction</h2>
+  <p>Everything is scripted: the scraper for penalty decisions, the extraction prompt and schema, the labels with a data card, the feature pipeline, the as-of models and every evaluation behind the numbers on this page, with unit tests for the metrics. Market data are downloaded from public quote services and not redistributed.</p>
+<p>For a quick look without downloading anything, <code>notebooks/explore.ipynb</code> rebuilds the main tables and charts from the files shipped with the repository in a few seconds.</p>
+<pre class="code">pip install -r requirements.txt
+./pipeline.sh all     # decisions → labels → market data → features → models → robustness → figures
+pytest -q</pre>
+  <p class="repo-line"><a data-repo href="#" target="_blank" rel="noopener" hidden>Browse the repository on GitHub</a><span data-repo-fallback>Repository: <code>ashare-manipulation-footprints</code></span> · <a href="ashare-manipulation-footprints.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
+  <h2 style="font-size:18px;margin-top:28px">References</h2>
+  <ol class="refs">
+    <li>Comerton-Forde, C. and Putniņš, T. (2014). Stock price manipulation: Prevalence and determinants. <i>Review of Finance</i> 18(1).</li>
+    <li>Liu, Q., Wang, C., Zhang, P. and Zheng, K. (2021). Detecting stock market manipulation via machine learning: Evidence from China Securities Regulatory Commission punishment cases. <i>International Review of Financial Analysis</i> 78.</li>
+    <li>Titman, S., Wei, C. and Zhao, B. (2021). Corporate actions and the manipulation of retail investors in China: An analysis of stock splits. NBER Working Paper 29212.</li>
+    <li>Wang, Y., Luo, Y., Ni, C. and Hong, J. (2025). Does regulatory attention towards trading manipulation curb stock price volatility? <i>Accounting &amp; Finance</i> 65(3).</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Mingyang (Alex) Chen · Emory University</p>
+  <p>Code under the MIT license; labels and aggregate results under CC BY 4.0. Labels were extracted with Anthropic Claude (November 2026) and checked against the source text.</p>
+</footer>
+</div>
+
+<div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+"use strict";
+const DATA = __DATA__;
+const REPO_URL = "__REPO_URL__";
+
+/* ---------- helpers ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const minus = s => String(s).replace(/-/g, "−");
+const fx = (v, d = 2) => v.toFixed(d) + "×";
+const pc = (v, d = 1, sign = false) => minus((sign && v > 0 ? "+" : "") + v.toFixed(d)) + "%";
+const range = (a, b, d = 2) => a.toFixed(d) + "–" + b.toFixed(d);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, text, cls, attrs) {
+  const t = S("text", Object.assign({ x: x, y: y, class: cls }, attrs || {}), parent);
+  t.textContent = text;
+  return t;
+}
+function H(tag, cls, text, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function lin(d0, d1, r0, r1) { const k = (r1 - r0) / ((d1 - d0) || 1); return v => r0 + (v - d0) * k; }
+function svgRoot(root, W, Hh, label) {
+  return S("svg", { width: W, height: Hh, viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": label }, root);
+}
+
+/* colour maths for the diverging heatmap (OKLab mixing, contrast-picked text) */
+function hex2rgb(h) {
+  h = h.trim().replace("#", "");
+  if (h.length === 3) h = h.split("").map(c => c + c).join("");
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => v / 255);
+}
+const toLin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+const toGam = c => c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+function rgb2lab(rgb) {
+  const [r, g, b] = rgb.map(toLin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+          1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+          0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+function lab2rgb([L, a, b]) {
+  const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+  const m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+  const s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s].map(v => clamp(toGam(clamp(v, 0, 1)), 0, 1));
+}
+function mix(h1, h2, t) { const a = rgb2lab(hex2rgb(h1)), b = rgb2lab(hex2rgb(h2)); return lab2rgb(a.map((v, i) => v + (b[i] - v) * t)); }
+const lum = rgb => { const [r, g, b] = rgb.map(toLin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const css = rgb => "rgb(" + rgb.map(v => Math.round(v * 255)).join(" ") + ")";
+function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById("tip");
+function tipShow(title, rows, at, note) {
+  tip.replaceChildren();
+  if (title) H("div", "tip-h", title, tip);
+  for (const r of rows) {
+    const row = H("div", "tip-r", null, tip);
+    if (r.color) { const k = H("span", "tip-k" + (r.box ? " bx" : ""), null, row); k.style.background = r.color; }
+    H("strong", null, r.value, row);
+    if (r.label) H("span", "tip-l", r.label, row);
+  }
+  if (note) H("div", "tip-n", note, tip);
+  tip.hidden = false;
+  const pad = 14, tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = at.x + pad, y = at.y + pad;
+  if (x + tw > innerWidth - 8) x = at.x - tw - pad;
+  if (x < 8) x = 8;
+  if (y + th > innerHeight - 8) y = at.y - th - pad;
+  if (y < 8) y = 8;
+  tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+}
+function tipHide() { tip.hidden = true; }
+const ptAt = e => ({ x: e.clientX, y: e.clientY });
+const ptEl = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+
+/* ---------- chart registry: re-render on resize and on theme change ---------- */
+const charts = [];
+function chart(id, render) {
+  const root = document.getElementById(id);
+  if (!root) return;
+  let lastW = 0;
+  const run = force => {
+    const w = Math.floor(root.clientWidth);
+    if (!w || (w === lastW && !force)) return;
+    lastW = w;
+    root.replaceChildren();
+    render(root, w);
+  };
+  charts.push(() => run(true));
+  if ("ResizeObserver" in window) new ResizeObserver(() => run(false)).observe(root);
+  run(true);
+}
+function rerender() { tipHide(); charts.forEach(f => f()); }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+if (!("ResizeObserver" in window)) addEventListener("resize", rerender);
+
+/* keyboard: arrows move the crosshair, Esc hides */
+function keys(root, n, state, show, hide) {
+  root.tabIndex = 0;
+  root.onfocus = () => show(state.i >= 0 ? state.i : state.start);
+  root.onblur = () => { hide(); };
+  root.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const base = state.i >= 0 ? state.i : state.start;
+      show(clamp(base + (e.key === "ArrowRight" ? 1 : -1), 0, n - 1));
+    } else if (e.key === "Escape") hide();
+  };
+}
+
+/* simple table builder for "Show data" */
+function table(id, head, rows) {
+  const host = document.getElementById(id);
+  if (!host) return;
+  const t = H("table", "tbl", null, host);
+  const tr = H("tr", null, null, H("thead", null, null, t));
+  head.forEach(h => H("th", null, h, tr));
+  const tb = H("tbody", null, null, t);
+  rows.forEach(r => { const row = H("tr", null, null, tb); r.forEach(c => H("td", null, c, row)); });
+}
+function legend(id, items) {
+  const host = document.getElementById(id);
+  if (!host) return;
+  for (const it of items) {
+    const s = H("span", null, null, host);
+    const k = H("i", it.box ? "bx" : "ln", null, s);
+    k.style.background = it.color;
+    if (it.box) k.style.opacity = it.opacity || 1;
+    s.append(it.label);
+  }
+}
+
+/* ---------- 1. case study ---------- */
+const CASE = DATA.case;
+const PH_COL = ["var(--c1)", "var(--c2)", "var(--c3)"];
+const PH_NOTE = ["accounts build 11% of the float", "holdings 13% → 18%, price +33%", "two limit-downs; sold by 1 Nov"];
+const fmtDay = s => { const d = new Date(s + "T00:00:00Z"); return DOW[d.getUTCDay()] + " " + d.getUTCDate() + " " + MON[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+(function () {
+  const host = document.getElementById("lg-case");
+  CASE.phases.forEach((p, j) => {
+    const s = H("span", null, null, host);
+    const k = H("i", "bx", null, s);
+    k.style.background = PH_COL[j];
+    k.style.opacity = 0.55;
+    const b = H("b", null, p.en, s); b.style.color = "var(--ink)"; b.style.fontWeight = 600;
+    s.append(" · " + PH_NOTE[j]);
+  });
+})();
+chart("ch-case", (root, W) => {
+  const n = CASE.date.length;
+  const narrow = W < 560;
+  const m = { l: 34, r: 8, t: 24 }, H1 = narrow ? 170 : 220, gap = 26, H2 = narrow ? 66 : 84, xb = 24;
+  const p0 = m.t, p1 = p0 + H1, q0 = p1 + gap, q1 = q0 + H2, Hh = q1 + xb;
+  const svg = svgRoot(root, W, Hh, "Price and turnover of 603031.SH, June to December 2018, with the regulator's accumulate, pump and distribute phases shaded. The price drifts during accumulation, rises a third during the pump, then falls back on two limit-downs as turnover spikes to 16–19% of float.");
+  const bw = (W - m.l - m.r) / n, X = i => m.l + (i + 0.5) * bw;
+  const yP = lin(85, 130, p1, p0), yT = lin(0, 20, q1, q0);
+  const first = d => CASE.date.findIndex(v => v >= d);
+  const last = d => { let k = -1; CASE.date.forEach((v, i) => { if (v <= d) k = i; }); return k; };
+  const ph = CASE.phases.map((p, j) => ({ en: p.en, i0: first(p.start), i1: last(p.end), color: PH_COL[j] }));
+  const phaseAt = i => ph.find(p => i >= p.i0 && i <= p.i1);
+  // phase washes across both panels
+  for (const p of ph) {
+    S("rect", { x: m.l + p.i0 * bw, y: p0, width: (p.i1 - p.i0 + 1) * bw, height: q1 - p0, style: "fill:" + p.color + ";fill-opacity:var(--wash)" }, svg);
+  }
+  // gridlines and ticks
+  for (const v of [90, 100, 110, 120, 130]) {
+    S("line", { x1: m.l, x2: W - m.r, y1: yP(v), y2: yP(v), class: "gl" }, svg);
+    T(svg, m.l - 6, yP(v) + 4, String(v), "ax", { "text-anchor": "end" });
+  }
+  for (const v of [10, 20]) {
+    S("line", { x1: m.l, x2: W - m.r, y1: yT(v), y2: yT(v), class: "gl" }, svg);
+    T(svg, m.l - 6, yT(v) + 4, String(v), "ax", { "text-anchor": "end" });
+  }
+  T(svg, m.l - 6, yT(0) + 4, "0", "ax", { "text-anchor": "end" });
+  S("line", { x1: m.l, x2: W - m.r, y1: q1, y2: q1, class: "base" }, svg);
+  T(svg, m.l + 2, q0 - 8, "Turnover, % of float", "lbl");
+  // phase labels (direct), measured so they never overlap
+  let lastRight = -Infinity;
+  ph.forEach(p => {
+    const x0 = m.l + p.i0 * bw, x1 = m.l + (p.i1 + 1) * bw;
+    const t = T(svg, (x0 + x1) / 2, p0 - 8, p.en, "lbl-i", { "text-anchor": "middle" });
+    let w = t.getComputedTextLength();
+    if (w > x1 - x0 + 24) { t.setAttribute("text-anchor", "start"); t.setAttribute("x", x1 + 4); }
+    const bb = t.getBBox();
+    if (bb.x < lastRight + 6 || bb.x + bb.width > W) t.remove(); else lastRight = bb.x + bb.width;
+  });
+  // turnover columns
+  const cw = bw >= 4 ? bw - 2 : Math.max(1, bw * 0.62);
+  CASE.turnover.forEach((v, i) => {
+    const y = yT(v), h = q1 - y;
+    if (h <= 0) return;
+    const r = Math.min(2, cw / 2, h);
+    const x0 = X(i) - cw / 2, x1 = x0 + cw;
+    S("path", { d: "M" + x0 + " " + q1 + "V" + (y + r) + "Q" + x0 + " " + y + " " + (x0 + r) + " " + y + "H" + (x1 - r) + "Q" + x1 + " " + y + " " + x1 + " " + (y + r) + "V" + q1 + "Z", style: "fill:var(--bar)" }, svg);
+  });
+  // price line
+  S("path", { d: CASE.price.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + yP(v).toFixed(1)).join(""), class: "line", style: "stroke:var(--ink)" }, svg);
+  T(svg, m.l + 2, p0 + 14, "Close, 15 Jun 2018 = 100", "lbl");
+  // month ticks
+  let prev = "", firstTick = true;
+  CASE.date.forEach((d, i) => {
+    const mo = d.slice(0, 7);
+    if (mo !== prev) {
+      if (prev) {
+        const x = m.l + i * bw;
+        S("line", { x1: x, x2: x, y1: q1, y2: q1 + 4, class: "base" }, svg);
+        const lab = MON[+d.slice(5, 7) - 1] + (firstTick ? " " + d.slice(0, 4) : "");
+        T(svg, x + 3, q1 + 16, lab, "ax");
+        firstTick = false;
+      }
+      prev = mo;
+    }
+  });
+  // crosshair + tooltip
+  const cross = S("line", { y1: p0, y2: q1, class: "cross", visibility: "hidden" }, svg);
+  const dot = S("circle", { r: 4.5, class: "ring", style: "fill:var(--ink)", visibility: "hidden" }, svg);
+  const ov = S("rect", { x: m.l, y: p0, width: W - m.l - m.r, height: q1 - p0, class: "overlay" }, svg);
+  const state = { i: -1, start: ph[1].i0 };
+  const show = (i, at) => {
+    state.i = i;
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", X(i)); dot.setAttribute("cy", yP(CASE.price[i])); dot.setAttribute("visibility", "visible");
+    const p = phaseAt(i);
+    const rows = [{ value: CASE.price[i].toFixed(1), label: "close (15 Jun = 100)", color: "var(--ink)" },
+                  { value: CASE.turnover[i].toFixed(1) + "%", label: "of float traded", color: "var(--bar)", box: true }];
+    if (p) rows.push({ value: p.en, label: "phase", color: p.color, box: true });
+    const r = svg.getBoundingClientRect();
+    tipShow(fmtDay(CASE.date[i]), rows, at || { x: r.left + X(i), y: r.top + yP(CASE.price[i]) });
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tipHide(); };
+  const move = e => { const r = svg.getBoundingClientRect(); show(clamp(Math.floor((e.clientX - r.left - m.l) / bw), 0, n - 1), ptAt(e)); };
+  ov.addEventListener("pointermove", move);
+  ov.addEventListener("pointerdown", move);
+  ov.addEventListener("pointerleave", hide);
+  keys(root, n, state, show, hide);
+});
+table("tb-case", ["Date", "Close (15 Jun = 100)", "Turnover, % of float", "Phase"], CASE.date.map((d, i) => {
+  const p = CASE.phases.find(q => d >= q.start && d <= q.end);
+  return [d, CASE.price[i].toFixed(1), CASE.turnover[i].toFixed(2), p ? p.en : ""];
+}));
+
+/* ---------- 2. footprint heatmap ---------- */
+const DEF = {
+  "Window return": "Price change over the window.",
+  "Turnover vs own norm": "Mean daily turnover relative to the stock's prior 60-day median.",
+  "Intraday range": "Mean daily high-low range.",
+  "Lower shadow": "Mean length of the lower wick: intraday dips bought back.",
+  "Intraday plunge & recovery": "Share of days that fall at least 4% intraday and recover to within 1% of the previous close.",
+  "High-volume down days": "Share of days down 3% or more on volume above twice the median.",
+  "Upper shadow": "Mean length of the upper wick: intraday rallies sold into.",
+  "Sideways volume (turnover / range)": "Cumulative turnover divided by the window's price range (floored at 5%): heavy trading in a narrow band.",
+  "Limit-up days": "Share of days closing at the daily limit.",
+  "Volume spike, flat price": "Share of days with volume above 2.5 times the median and a return within 1.5%."
+};
+const PHASES = ["Accumulate", "Pump", "Distribute", "Support"];
+const FP = DATA.footprints;
+const METRICS = [...new Set(FP.map(r => r.metric))];
+const fpGet = (mt, p) => FP.find(r => r.metric === mt && r.phase === p);
+const SOFT = { Accumulate: "Accu\u00admulate", Distribute: "Distri\u00adbute" };
+chart("ch-fp", (root, W) => {
+  const c1 = tok("--c1"), c8 = tok("--c8"), mid = tok("--div-mid");
+  const lInk = lum(hex2rgb("#0b0b0b")), lWhite = 1;
+  const grid = H("div", "hm", null, root);
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Percentile of penalised stocks against same-size peers, by footprint metric and phase");
+  H("div", "h", "", grid);
+  const narrow = W < 520;
+  for (const p of PHASES) {
+    const h = H("div", "h", null, grid);
+    H("b", null, narrow ? (SOFT[p] || p) : p, h);
+    h.append(narrow ? "n = " + fpGet(METRICS[0], p).n : fpGet(METRICS[0], p).n + " windows");
+  }
+  for (const mt of METRICS) {
+    H("div", "m", mt, grid);
+    for (const p of PHASES) {
+      const r = fpGet(mt, p);
+      const sig = r.lo > 0.5 || r.hi < 0.5;
+      const k = clamp((r.pct - 0.5) / 0.35, -1, 1);
+      const rgb = mix(mid, k < 0 ? c1 : c8, Math.abs(k));
+      const L = lum(rgb);
+      const darkText = contrast(L, lInk) >= contrast(L, lWhite);
+      const c = H("div", "c" + (sig ? " sig" : ""), r.pct.toFixed(2), grid);
+      c.style.background = css(rgb);
+      c.style.color = darkText ? (sig ? "#0b0b0b" : "rgba(11,11,11,0.62)") : (sig ? "#ffffff" : "rgba(255,255,255,0.72)");
+      c.tabIndex = 0;
+      c.setAttribute("aria-label", p + ", " + mt + ": " + r.pct.toFixed(2) + ", 95% interval " + range(r.lo, r.hi) + (sig ? "" : ", not distinguishable from 0.5"));
+      const show = at => tipShow(p + " · " + mt, [
+        { value: r.pct.toFixed(2), label: "percentile vs same-size peers" },
+        { value: range(r.lo, r.hi), label: "95% interval" + (sig ? "" : " (includes 0.5)") },
+        { value: String(r.n), label: "labelled windows" }], at, DEF[mt]);
+      c.addEventListener("pointerenter", e => show(ptAt(e)));
+      c.addEventListener("pointermove", e => show(ptAt(e)));
+      c.addEventListener("pointerleave", tipHide);
+      c.addEventListener("focus", () => show(ptEl(c)));
+      c.addEventListener("blur", tipHide);
+    }
+  }
+  const lg = H("div", "hm-legend", null, root);
+  const sc = H("div", "hm-scale", null, lg);
+  const ramp = H("div", "hm-ramp", null, sc);
+  const stops = [];
+  for (let i = 0; i <= 20; i++) { const v = 0.15 + 0.7 * i / 20, k = clamp((v - 0.5) / 0.35, -1, 1); stops.push(css(mix(mid, k < 0 ? c1 : c8, Math.abs(k)))); }
+  ramp.style.background = "linear-gradient(to right," + stops.join(",") + ")";
+  const tk = H("div", "hm-ticks", null, sc);
+  ["0.15", "0.5", "0.85"].forEach(s => H("span", null, s, tk));
+  H("span", null, "Below peers ← 0.5 = no different → above peers", lg);
+});
+table("tb-fp", ["Metric", "Phase", "Percentile", "95% interval", "Windows", "Definition"],
+  FP.map(r => [r.metric, r.phase, r.pct.toFixed(3), range(r.lo, r.hi, 3), String(r.n), DEF[r.metric] || ""]));
+
+/* ---------- generic dot-and-whisker chart ---------- */
+function dotWhisker(root, W, cfg) {
+  const n = cfg.cats.length, Hh = cfg.height || 260;
+  const m = { l: cfg.left || 36, r: 10, t: cfg.top || 26, b: 28 };
+  const svg = svgRoot(root, W, Hh, cfg.aria);
+  const bw = (W - m.l - m.r) / n, X = i => m.l + (i + 0.5) * bw;
+  const Y = lin(cfg.y[0], cfg.y[1], Hh - m.b, m.t);
+  if (cfg.shadeFrom != null && cfg.shadeFrom < n) {
+    const x0 = m.l + cfg.shadeFrom * bw;
+    S("rect", { x: x0, y: m.t - 20, width: W - m.r - x0, height: Hh - m.b - m.t + 20, class: "shade", rx: 4 }, svg);
+    for (const lab of [cfg.shadeLabel, cfg.shadeShort]) {
+      if (!lab) continue;
+      const t = T(svg, (x0 + W - m.r) / 2, m.t - 7, lab, "lbl", { "text-anchor": "middle" });
+      if (t.getComputedTextLength() <= W - m.r - x0 - 8) break;
+      t.remove();
+    }
+  }
+  for (const v of cfg.yTicks) {
+    S("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === cfg.ref ? "ref" : "gl" }, svg);
+    T(svg, m.l - 6, Y(v) + 4, cfg.yFmt(v), "ax", { "text-anchor": "end" });
+  }
+  S("line", { x1: m.l, x2: W - m.r, y1: Hh - m.b, y2: Hh - m.b, class: "base" }, svg);
+  const showVals = bw >= 66;
+  const state = { i: -1, start: 0 };
+  const groups = [];
+  cfg.cats.forEach((c, i) => {
+    const g = S("g", null, svg);
+    const col = cfg.color(i);
+    const hi = Math.min(cfg.hi[i], cfg.y[1]);
+    S("line", { x1: X(i), x2: X(i), y1: Y(cfg.lo[i]), y2: Y(hi), class: "wh", style: "stroke:" + col }, g);
+    if (cfg.hi[i] > cfg.y[1]) {
+      S("path", { d: "M" + (X(i) - 4) + " " + (Y(hi) + 5) + "L" + X(i) + " " + (Y(hi) - 1) + "L" + (X(i) + 4) + " " + (Y(hi) + 5), class: "wh", style: "fill:none;stroke:" + col }, g);
+      const t = T(g, X(i) + 7, Y(hi) + 8, "to " + cfg.hi[i].toFixed(1), "lbl");
+      if (X(i) + 7 + t.getComputedTextLength() > W - 2) { t.setAttribute("text-anchor", "end"); t.setAttribute("x", X(i) - 7); }
+    }
+    S("circle", { cx: X(i), cy: Y(cfg.v[i]), r: 5, class: "dot ring", style: "fill:" + col }, g);
+    if (showVals && cfg.valFmt) T(g, X(i) + 9, Y(cfg.v[i]) + 4, cfg.valFmt(cfg.v[i]), "val");
+    T(svg, X(i), Hh - m.b + 17, c, "ax", { "text-anchor": "middle" });
+    const hit = S("rect", { x: X(i) - bw / 2, y: m.t - 20, width: bw, height: Hh - m.b - m.t + 20, class: "hit", tabindex: 0, role: "img", "aria-label": cfg.cellAria(i) }, svg);
+    const show = at => { groups.forEach(gg => gg.classList.remove("hot")); g.classList.add("hot"); state.i = i; tipShow(cfg.tipTitle(i), cfg.tipRows(i), at || ptEl(hit)); };
+    const hide = () => { g.classList.remove("hot"); tipHide(); };
+    hit.addEventListener("pointerenter", e => show(ptAt(e)));
+    hit.addEventListener("pointermove", e => show(ptAt(e)));
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", () => show());
+    hit.addEventListener("blur", hide);
+    groups.push(g);
+  });
+}
+
+/* ---------- 3. lift by year ---------- */
+const BY = DATA.by_year;
+chart("ch-year", (root, W) => {
+  dotWhisker(root, W, {
+    cats: BY.map(r => String(r.year)), v: BY.map(r => r.lift), lo: BY.map(r => r.lo), hi: BY.map(r => r.hi),
+    color: i => BY[i].year >= 2021 ? "var(--muted)" : "var(--c1)",
+    y: [0, 8], yTicks: [0, 1, 2, 4, 6, 8], ref: 1, yFmt: v => v === 0 ? "0" : v + "×",
+    shadeFrom: BY.findIndex(r => r.year >= 2021), shadeLabel: "Labels still incomplete", shadeShort: "Incomplete",
+    valFmt: v => fx(v, 1), height: W < 560 ? 240 : 280,
+    aria: "Lift of the model's top 100 over random selection by test year, 2016 to 2022, with 95% intervals. All years 2016 to 2020 are above 1.",
+    cellAria: i => BY[i].year + ": lift " + fx(BY[i].lift) + ", 95% interval " + range(BY[i].lo, BY[i].hi),
+    tipTitle: i => "Test year " + BY[i].year + (BY[i].year >= 2021 ? " (labels incomplete)" : ""),
+    tipRows: i => [
+      { value: fx(BY[i].lift), label: "lift over random", color: BY[i].year >= 2021 ? "var(--muted)" : "var(--c1)" },
+      { value: range(BY[i].lo, BY[i].hi), label: "95% interval" },
+      { value: BY[i].hits + " vs " + BY[i].expected.toFixed(1), label: "penalised stock-months in top 100 vs expected" },
+      { value: String(BY[i].n_docs), label: "decisions with penalised months that year" }]
+  });
+});
+table("tb-year", ["Test year", "Lift", "95% interval", "Hits in top 100", "Expected at random", "Decisions"],
+  BY.map(r => [String(r.year), r.lift.toFixed(2), range(r.lo, r.hi), String(r.hits), r.expected.toFixed(1), String(r.n_docs)]));
+
+/* ---------- 4. decomposition: two panels ---------- */
+const PARTS = [
+  { name: "Full score", short: ["Full score"], color: "var(--c1)" },
+  { name: "Known-factor part", short: ["Known-factor", "part"], color: "var(--c3)" },
+  { name: "Manipulation-specific part", short: ["Manipulation-", "specific part"], color: "var(--c2)" }];
+const DEC = DATA.decomp;
+function rowLabels(svg, W, rowY, narrow) {
+  PARTS.forEach((p, i) => {
+    const lines = narrow ? p.short : [p.name];
+    lines.forEach((ln, k) => T(svg, 0, rowY(i) + 4 + (k - (lines.length - 1) / 2) * 14, ln, "lbl"));
+  });
+}
+function hbar(root, W, which) {
+  const narrow = W < 400;
+  const lw = narrow ? 100 : 176, rowH = 46, top = 8, bottom = 24, right = 46;
+  const Hh = top + rowH * PARTS.length + bottom;
+  const svg = svgRoot(root, W, Hh, which === "lift"
+    ? "Detection lift 2016 to 2020: full score 2.23, known-factor part 1.59, manipulation-specific part 2.72."
+    : "Crash ratio: full score 2.55, known-factor part 3.45, manipulation-specific part 1.21.");
+  const dom = which === "lift" ? [0.5, 4] : [0, 4];
+  const X = lin(dom[0], dom[1], lw, W - right);
+  const rowY = i => top + rowH * (i + 0.5);
+  for (const v of [1, 2, 3, 4].concat(which === "lift" ? [] : [0])) {
+    S("line", { x1: X(v), x2: X(v), y1: top, y2: Hh - bottom, class: v === 1 ? "ref" : (v === 0 ? "base" : "gl") }, svg);
+    T(svg, X(v), Hh - bottom + 16, v === 0 ? "0" : v + "×", "ax", { "text-anchor": "middle" });
+  }
+  rowLabels(svg, W, rowY, narrow);
+  PARTS.forEach((p, i) => {
+    const d = DEC[i], y = rowY(i);
+    const g = S("g", null, svg);
+    let tipRows, endX;
+    if (which === "lift") {
+      S("line", { x1: X(d.lo), x2: X(d.hi), y1: y, y2: y, class: "wh", style: "stroke:" + p.color }, g);
+      S("circle", { cx: X(d.lift), cy: y, r: 5, class: "dot ring", style: "fill:" + p.color }, g);
+      endX = X(d.hi);
+      T(g, endX + 7, y + 4, fx(d.lift), "val");
+      tipRows = [{ value: fx(d.lift), label: "lift, 2016–2020", color: p.color }, { value: range(d.lo, d.hi), label: "95% interval" }];
+    } else {
+      const x0 = X(0), x1 = X(d.crash), h = 16, r = 4, y0 = y - h / 2, y1 = y + h / 2;
+      S("path", { d: "M" + x0 + " " + y0 + "H" + (x1 - r) + "Q" + x1 + " " + y0 + " " + x1 + " " + (y0 + r) + "V" + (y1 - r) + "Q" + x1 + " " + y1 + " " + (x1 - r) + " " + y1 + "H" + x0 + "Z", style: "fill:" + p.color }, g);
+      endX = x1;
+      T(g, endX + 7, y + 4, fx(d.crash), "val");
+      tipRows = [{ value: fx(d.crash), label: "3-month crash rate vs all stocks", color: p.color, box: true }];
+    }
+    const hit = S("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hit", tabindex: 0, role: "img", "aria-label": p.name + ": " + tipRows.map(r => r.value + " " + r.label).join(", ") }, svg);
+    const show = at => { g.classList.add("hot"); tipShow(p.name, tipRows, at || ptEl(hit)); };
+    const hide = () => { g.classList.remove("hot"); tipHide(); };
+    hit.addEventListener("pointerenter", e => show(ptAt(e)));
+    hit.addEventListener("pointermove", e => show(ptAt(e)));
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", () => show());
+    hit.addEventListener("blur", hide);
+  });
+}
+chart("ch-dec-a", (root, W) => hbar(root, W, "lift"));
+chart("ch-dec-b", (root, W) => hbar(root, W, "crash"));
+table("tb-dec", ["Score", "Lift 2016–2020", "95% interval", "Crash ratio"],
+  DEC.map((d, i) => [PARTS[i].name, d.lift.toFixed(2), range(d.lo, d.hi), d.crash.toFixed(2)]));
+
+/* ---------- generic line chart with crosshair ---------- */
+function lineChart(root, W, cfg) {
+  const n = cfg.n, Hh = cfg.height || 240;
+  const m = { l: cfg.left || 44, r: cfg.right || 12, t: 10, b: 26 };
+  const svg = svgRoot(root, W, Hh, cfg.aria);
+  const step = (W - m.l - m.r) / (n - 1), X = i => m.l + i * step;
+  const Y = lin(cfg.y[0], cfg.y[1], Hh - m.b, m.t);
+  for (const v of cfg.yTicks) {
+    S("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === 0 ? "ref" : "gl" }, svg);
+    T(svg, m.l - 6, Y(v) + 4, cfg.yFmt(v), "ax", { "text-anchor": "end" });
+  }
+  for (const [i, lab] of cfg.xTicks) {
+    S("line", { x1: X(i), x2: X(i), y1: Hh - m.b, y2: Hh - m.b + 4, class: "base" }, svg);
+    T(svg, X(i), Hh - m.b + 17, lab, "ax", { "text-anchor": "middle" });
+  }
+  for (const s of cfg.series) {
+    S("path", { d: s.values.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(""), class: "line", style: "stroke:" + s.color }, svg);
+    if (s.end) T(svg, X(n - 1) + 6, Y(s.values[n - 1]) + 4, s.end, "val");
+  }
+  const cross = S("line", { y1: m.t, y2: Hh - m.b, class: "cross", visibility: "hidden" }, svg);
+  const dots = cfg.series.map(s => S("circle", { r: 4.5, class: "ring", style: "fill:" + s.color, visibility: "hidden" }, svg));
+  const ov = S("rect", { x: m.l - 6, y: m.t, width: W - m.l - m.r + 12, height: Hh - m.t - m.b, class: "overlay" }, svg);
+  const state = { i: -1, start: n - 1 };
+  const show = (i, at) => {
+    state.i = i;
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    cfg.series.forEach((s, k) => { dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(s.values[i])); dots[k].setAttribute("visibility", "visible"); });
+    const r = svg.getBoundingClientRect();
+    tipShow(cfg.tipTitle(i), cfg.series.map(s => ({ value: pc(s.values[i], 1, true), label: s.name, color: s.color })), at || { x: r.left + X(i), y: r.top + m.t + 20 });
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); tipHide(); };
+  const move = e => { const r = svg.getBoundingClientRect(); show(clamp(Math.round((e.clientX - r.left - m.l) / step), 0, n - 1), ptAt(e)); };
+  ov.addEventListener("pointermove", move);
+  ov.addEventListener("pointerdown", move);
+  ov.addEventListener("pointerleave", hide);
+  keys(root, n, state, show, hide);
+}
+
+/* ---------- 5. tradability ---------- */
+const ST = DATA.strategy;
+const NM = ST.month.length;
+const holdLabel = i => {
+  if (i === NM - 1) return "Through 6 Nov 2026 (end of data)";
+  const [y, mo] = ST.month[i].split("-").map(Number);
+  const h = mo === 12 ? [y + 1, 1] : [y, mo + 1];
+  return "Through " + MON[h[1] - 1] + " " + h[0];
+};
+const yearTicks = () => {
+  const out = [];
+  ST.month.forEach((mth, i) => { const [y, mo] = mth.split("-").map(Number); if (mo === 12 && (y + 1) % 2 === 1) out.push([i, String(y + 1)]); });
+  return out;
+};
+legend("lg-value", [{ label: "Full score", color: "var(--c1)" }, { label: "Manipulation-specific part", color: "var(--c2)" }]);
+chart("ch-buy", (root, W) => lineChart(root, W, {
+  n: NM, y: [-90, 10], yTicks: [-80, -60, -40, -20, 0], yFmt: v => minus(v) + "%", right: 44, height: W < 400 ? 220 : 250,
+  xTicks: yearTicks(),
+  series: [{ name: "buy top 10% (full score)", color: "var(--c1)", values: ST.follow, end: pc(ST.follow[NM - 1], 0) }],
+  tipTitle: holdLabel,
+  aria: "Cumulative excess return from buying the top 10% of small caps by score: about minus 83% from 2016 to 2026."
+}));
+chart("ch-avoid", (root, W) => lineChart(root, W, {
+  n: NM, y: [-10, 14], yTicks: [-10, -5, 0, 5, 10], yFmt: v => minus(v) + "%", right: 50, height: W < 400 ? 220 : 250,
+  xTicks: yearTicks(),
+  series: [{ name: "exclude by full score", color: "var(--c1)", values: ST.avoid, end: pc(ST.avoid[NM - 1], 1, true) },
+           { name: "exclude by manipulation-specific part", color: "var(--c2)", values: ST.avoid_resid, end: pc(ST.avoid_resid[NM - 1], 1, true) }],
+  tipTitle: holdLabel,
+  aria: "Cumulative excess return from excluding the top 10%: plus 10.2% by the full score, minus 6.9% by the manipulation-specific part."
+}));
+table("tb-value", ["Holding period through", "Buy top 10%", "Exclude top 10% (full score)", "Exclude top 10% (manipulation-specific)"],
+  ST.month.map((mth, i) => [holdLabel(i).replace("Through ", ""), pc(ST.follow[i], 2, true), pc(ST.avoid[i], 2, true), pc(ST.avoid_resid[i], 2, true)]));
+
+/* ---------- 6. label lag ---------- */
+const LAG = DATA.lag;
+chart("ch-lag", (root, W) => {
+  dotWhisker(root, W, {
+    cats: LAG.map(r => W < 480 ? "’" + String(r.pub_year).slice(2) : String(r.pub_year)),
+    v: LAG.map(r => r.median_lag), lo: LAG.map(r => r.q25), hi: LAG.map(r => r.q75),
+    color: () => "var(--c1)", y: [0, 7], yTicks: [0, 1, 2, 3, 4, 5, 6, 7], yFmt: v => String(v), top: 12,
+    valFmt: null, height: W < 560 ? 220 : 250,
+    aria: "Median years from the end of a scheme to the published decision, by year published, 2015 to 2024. The median rises from about 1 to 2 years in 2016 to 2018 to 4.3 to 4.6 years in 2023 to 2024.",
+    cellAria: i => "Published " + LAG[i].pub_year + ": median " + LAG[i].median_lag.toFixed(1) + " years",
+    tipTitle: i => "Decisions published in " + LAG[i].pub_year,
+    tipRows: i => [
+      { value: LAG[i].median_lag.toFixed(1) + " yrs", label: "median lag", color: "var(--c1)" },
+      { value: LAG[i].q25.toFixed(1) + "–" + LAG[i].q75.toFixed(1) + " yrs", label: "interquartile range" },
+      { value: String(LAG[i].n), label: "decisions" }]
+  });
+});
+table("tb-lag", ["Year published", "Median lag (years)", "25th pct", "75th pct", "Decisions"],
+  LAG.map(r => [String(r.pub_year), r.median_lag.toFixed(2), r.q25.toFixed(2), r.q75.toFixed(2), String(r.n)]));
+
+/* ---------- 7. early warning ---------- */
+const EW = DATA.early;
+const EW_ROWS = [
+  { key: "all", name: "All schemes", short: ["All schemes"], r: EW.all },
+  { key: "control", name: "Multi-day control schemes", short: ["Multi-day", "control"], r: EW.by_type.control },
+  { key: "short", name: "Short schemes", short: ["Short", "schemes"], r: EW.by_type.short }];
+legend("lg-early", [{ label: "In the model’s top 100", color: "var(--c1)", box: true }, { label: "Expected by chance", color: "var(--bar)", box: true }]);
+(function () {
+  const cap = document.getElementById("cap-early");
+  if (!cap) return;
+  const a = EW.all, c = EW.by_type.control, sh = EW.by_type.short;
+  cap.textContent = a.flagged + " of " + a.schemes + " schemes (" + Math.round(a.flagged_share * 100) + "%) against " +
+    Math.round(a.expected_random) + " expected by chance: " + fx(a.ratio) + " (95% CI " + range(a.ratio_ci95_doc[0], a.ratio_ci95_doc[1]) +
+    ", resampling whole decisions). Multi-day control schemes: " + fx(c.ratio) + " (CI " + range(c.ratio_ci95_doc[0], c.ratio_ci95_doc[1]) +
+    "). Short schemes: " + fx(sh.ratio) + " (CI " + range(sh.ratio_ci95_doc[0], sh.ratio_ci95_doc[1]) + "), not detectable at this sample size. " +
+    "The first flag came a median " + a.lead_years_median.toFixed(1) + " years before the decision was published, mostly because enforcement is slow.";
+})();
+chart("ch-early", (root, W) => {
+  const narrow = W < 420;
+  const lw = narrow ? 92 : 190, right = 44, top = 6, bottom = 24, rowH = 52, bh = 13;
+  const Hh = top + rowH * EW_ROWS.length + bottom;
+  const svg = svgRoot(root, W, Hh, "Share of later-penalised schemes flagged while running versus chance: all schemes " +
+    Math.round(EW.all.flagged_share * 100) + "% vs " + Math.round(EW.all.expected_share * 100) + "%; control schemes " +
+    Math.round(EW.by_type.control.flagged_share * 100) + "% vs " + Math.round(EW.by_type.control.expected_share * 100) + "%.");
+  const X = lin(0, 0.5, lw, W - right);
+  for (const v of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) {
+    S("line", { x1: X(v), x2: X(v), y1: top, y2: Hh - bottom, class: v === 0 ? "base" : "gl" }, svg);
+    T(svg, X(v), Hh - bottom + 16, Math.round(v * 100) + "%", "ax", { "text-anchor": "middle" });
+  }
+  EW_ROWS.forEach((row, i) => {
+    const y = top + rowH * i + rowH / 2;
+    const lines = narrow ? row.short : [row.name];
+    lines.forEach((ln, k) => T(svg, 0, y + 4 + (k - (lines.length - 1) / 2) * 14, ln, "lbl"));
+    const g = S("g", null, svg);
+    const bars = [{ v: row.r.flagged_share, col: "var(--c1)", y0: y - bh - 1 }, { v: row.r.expected_share, col: "var(--bar)", y0: y + 1 }];
+    for (const b of bars) {
+      const x0 = X(0), x1 = X(b.v), r = Math.min(4, (x1 - x0) / 2), y1 = b.y0 + bh;
+      S("path", { d: "M" + x0 + " " + b.y0 + "H" + (x1 - r) + "Q" + x1 + " " + b.y0 + " " + x1 + " " + (b.y0 + r) + "V" + (y1 - r) + "Q" + x1 + " " + y1 + " " + (x1 - r) + " " + y1 + "H" + x0 + "Z", style: "fill:" + b.col }, g);
+      T(g, x1 + 6, b.y0 + bh - 2, Math.round(b.v * 100) + "%", "val");
+    }
+    const rows = [
+      { value: Math.round(row.r.flagged_share * 100) + "%", label: row.r.flagged + " of " + row.r.schemes + " schemes flagged", color: "var(--c1)", box: true },
+      { value: Math.round(row.r.expected_share * 100) + "%", label: row.r.expected_random.toFixed(1) + " expected by chance", color: "var(--bar)", box: true },
+      { value: fx(row.r.ratio), label: "ratio, 95% CI " + range(row.r.ratio_ci95_doc[0], row.r.ratio_ci95_doc[1]) }];
+    const hit = S("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hit", tabindex: 0, role: "img",
+      "aria-label": row.name + ": " + rows.map(r => r.value + " " + r.label).join(", ") }, svg);
+    const show = at => { g.classList.add("hot"); tipShow(row.name, rows, at || ptEl(hit)); };
+    const hide = () => { g.classList.remove("hot"); tipHide(); };
+    hit.addEventListener("pointerenter", e => show(ptAt(e)));
+    hit.addEventListener("pointermove", e => show(ptAt(e)));
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", () => show());
+    hit.addEventListener("blur", hide);
+  });
+});
+(function () {
+  const fmtM = m => MON[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+  table("tb-early-ex", ["Stock", "Scheme (regulator’s dates)", "First in top 100", "Decision published", "Lead, years"],
+    EW.examples.map(e => [e.code + " " + e.name_in_doc, e.window[0] + " to " + e.window[1], fmtM(e.first_in_top100), e.decision_published, e.lead_years.toFixed(1)]));
+})();
+
+/* ---------- repository link ---------- */
+(function () {
+  let url = REPO_URL && REPO_URL.indexOf("__") !== 0 ? REPO_URL : "";
+  if (!url && /\.github\.io$/.test(location.hostname)) {
+    const user = location.hostname.split(".")[0];
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    url = "https://github.com/" + user + "/" + (seg && !/\.html?$/.test(seg) ? seg : "ashare-manipulation-footprints");
+  }
+  if (!url) return;
+  document.querySelectorAll("[data-repo]").forEach(a => { a.href = url; a.hidden = false; });
+  document.querySelectorAll("[data-repo-fallback]").forEach(el => { el.hidden = true; });
+})();
+})();
+</script>

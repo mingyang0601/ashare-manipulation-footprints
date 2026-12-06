@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below."
+title: "Footprints of Manipulation in China's A-Share Market: phase-level labels from enforcement records"
+authors:
+  - family-names: Chen
+    given-names: Mingyang
+    alias: Alex
+    affiliation: Emory University
+version: 1.0.0
+date-released: 2026-12-01
+url: "https://mingyang0601.github.io/ashare-manipulation-footprints/"
+repository-code: "https://github.com/mingyang0601/ashare-manipulation-footprints"
+license: MIT
+keywords:
+  - market manipulation
+  - China A-shares
+  - enforcement records
+  - large language models
+  - machine learning

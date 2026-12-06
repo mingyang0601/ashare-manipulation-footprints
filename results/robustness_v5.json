@@ -1,0 +1,956 @@
+{
+ "k": 100,
+ "variants": {
+  "s_base": {
+   "2016-2018": {
+    "lift": 2.48,
+    "ci95_cluster": [
+     1.88,
+     3.82
+    ],
+    "hits": 66,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 2.09
+   },
+   "2019-2020": {
+    "lift": 1.79,
+    "ci95_cluster": [
+     1.36,
+     3.2
+    ],
+    "hits": 47,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 2.97
+   },
+   "2021-2022": {
+    "lift": 1.53,
+    "ci95_cluster": [
+     0.55,
+     9.3
+    ],
+    "hits": 12,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.0
+   },
+   "2016-2020": {
+    "lift": 2.14,
+    "ci95_cluster": [
+     1.7,
+     3.28
+    ],
+    "hits": 113,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.42
+   },
+   "2016-2022": {
+    "lift": 2.06,
+    "ci95_cluster": [
+     1.58,
+     3.43
+    ],
+    "hits": 125,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.57
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.23,
+    "ci95_cluster": [
+     1.83,
+     3.3
+    ],
+    "hits": 118,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.37
+   }
+  },
+  "s_base_tact": {
+   "2016-2018": {
+    "lift": 2.4,
+    "ci95_cluster": [
+     1.89,
+     3.45
+    ],
+    "hits": 64,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.99
+   },
+   "2019-2020": {
+    "lift": 1.95,
+    "ci95_cluster": [
+     1.43,
+     3.52
+    ],
+    "hits": 51,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 2.99
+   },
+   "2021-2022": {
+    "lift": 1.41,
+    "ci95_cluster": [
+     0.54,
+     7.48
+    ],
+    "hits": 11,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.17
+   },
+   "2016-2020": {
+    "lift": 2.18,
+    "ci95_cluster": [
+     1.71,
+     3.41
+    ],
+    "hits": 115,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.35
+   },
+   "2016-2022": {
+    "lift": 2.08,
+    "ci95_cluster": [
+     1.57,
+     3.44
+    ],
+    "hits": 126,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.58
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.37,
+    "ci95_cluster": [
+     1.94,
+     3.43
+    ],
+    "hits": 125,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.4
+   }
+  },
+  "s_tact": {
+   "2016-2018": {
+    "lift": 2.36,
+    "ci95_cluster": [
+     1.78,
+     3.59
+    ],
+    "hits": 63,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.68
+   },
+   "2019-2020": {
+    "lift": 1.49,
+    "ci95_cluster": [
+     1.02,
+     2.94
+    ],
+    "hits": 39,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 2.94
+   },
+   "2021-2022": {
+    "lift": 0.51,
+    "ci95_cluster": [
+     0.0,
+     3.31
+    ],
+    "hits": 4,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.42
+   },
+   "2016-2020": {
+    "lift": 1.93,
+    "ci95_cluster": [
+     1.43,
+     3.14
+    ],
+    "hits": 102,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.12
+   },
+   "2016-2022": {
+    "lift": 1.75,
+    "ci95_cluster": [
+     1.27,
+     3.1
+    ],
+    "hits": 106,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.52
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.04,
+    "ci95_cluster": [
+     1.63,
+     3.06
+    ],
+    "hits": 108,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.16
+   }
+  },
+  "s_manual": {
+   "2016-2018": {
+    "lift": 1.91,
+    "ci95_cluster": [
+     1.1,
+     3.59
+    ],
+    "hits": 51,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 2.29
+   },
+   "2019-2020": {
+    "lift": 1.79,
+    "ci95_cluster": [
+     1.21,
+     3.68
+    ],
+    "hits": 47,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.8
+   },
+   "2021-2022": {
+    "lift": 1.41,
+    "ci95_cluster": [
+     0.52,
+     7.47
+    ],
+    "hits": 11,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 2.95
+   },
+   "2016-2020": {
+    "lift": 1.85,
+    "ci95_cluster": [
+     1.25,
+     3.58
+    ],
+    "hits": 98,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.83
+   },
+   "2016-2022": {
+    "lift": 1.8,
+    "ci95_cluster": [
+     1.19,
+     3.54
+    ],
+    "hits": 109,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.82
+   },
+   "2016-2020_size_neutral": {
+    "lift": 1.84,
+    "ci95_cluster": [
+     1.16,
+     3.64
+    ],
+    "hits": 97,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.68
+   }
+  },
+  "s_manual_noctrl": {
+   "2016-2018": {
+    "lift": 1.8,
+    "ci95_cluster": [
+     1.36,
+     2.62
+    ],
+    "hits": 48,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.84
+   },
+   "2019-2020": {
+    "lift": 1.68,
+    "ci95_cluster": [
+     1.21,
+     3.2
+    ],
+    "hits": 44,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 2.73
+   },
+   "2021-2022": {
+    "lift": 1.53,
+    "ci95_cluster": [
+     0.61,
+     7.77
+    ],
+    "hits": 12,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.24
+   },
+   "2016-2020": {
+    "lift": 1.74,
+    "ci95_cluster": [
+     1.35,
+     2.72
+    ],
+    "hits": 92,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.16
+   },
+   "2016-2022": {
+    "lift": 1.71,
+    "ci95_cluster": [
+     1.31,
+     2.91
+    ],
+    "hits": 104,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.49
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.14,
+    "ci95_cluster": [
+     1.8,
+     2.97
+    ],
+    "hits": 113,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.11
+   }
+  },
+  "s_all": {
+   "2016-2018": {
+    "lift": 1.88,
+    "ci95_cluster": [
+     1.05,
+     3.85
+    ],
+    "hits": 50,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 2.28
+   },
+   "2019-2020": {
+    "lift": 1.72,
+    "ci95_cluster": [
+     1.12,
+     3.7
+    ],
+    "hits": 45,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.87
+   },
+   "2021-2022": {
+    "lift": 1.53,
+    "ci95_cluster": [
+     0.33,
+     8.92
+    ],
+    "hits": 12,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 2.78
+   },
+   "2016-2020": {
+    "lift": 1.8,
+    "ci95_cluster": [
+     1.16,
+     3.42
+    ],
+    "hits": 95,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.84
+   },
+   "2016-2022": {
+    "lift": 1.76,
+    "ci95_cluster": [
+     1.08,
+     3.71
+    ],
+    "hits": 107,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.77
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.08,
+    "ci95_cluster": [
+     1.41,
+     3.88
+    ],
+    "hits": 110,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.79
+   }
+  },
+  "ens_bt_t_b(已选)": {
+   "2016-2018": {
+    "lift": 2.63,
+    "ci95_cluster": [
+     2.0,
+     3.91
+    ],
+    "hits": 70,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 2.09
+   },
+   "2019-2020": {
+    "lift": 1.83,
+    "ci95_cluster": [
+     1.28,
+     3.61
+    ],
+    "hits": 48,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.24
+   },
+   "2021-2022": {
+    "lift": 1.41,
+    "ci95_cluster": [
+     0.54,
+     7.66
+    ],
+    "hits": 11,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.47
+   },
+   "2016-2020": {
+    "lift": 2.23,
+    "ci95_cluster": [
+     1.71,
+     3.52
+    ],
+    "hits": 118,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.5
+   },
+   "2016-2022": {
+    "lift": 2.13,
+    "ci95_cluster": [
+     1.57,
+     3.59
+    ],
+    "hits": 129,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.78
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.38,
+    "ci95_cluster": [
+     1.89,
+     3.69
+    ],
+    "hits": 126,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.49
+   }
+  },
+  "ens_bt": {
+   "2016-2018": {
+    "lift": 2.4,
+    "ci95_cluster": [
+     1.89,
+     3.43
+    ],
+    "hits": 64,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.99
+   },
+   "2019-2020": {
+    "lift": 1.95,
+    "ci95_cluster": [
+     1.45,
+     3.66
+    ],
+    "hits": 51,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 2.99
+   },
+   "2021-2022": {
+    "lift": 1.41,
+    "ci95_cluster": [
+     0.54,
+     7.26
+    ],
+    "hits": 11,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.17
+   },
+   "2016-2020": {
+    "lift": 2.18,
+    "ci95_cluster": [
+     1.7,
+     3.35
+    ],
+    "hits": 115,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.35
+   },
+   "2016-2022": {
+    "lift": 2.08,
+    "ci95_cluster": [
+     1.58,
+     3.36
+    ],
+    "hits": 126,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.58
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.37,
+    "ci95_cluster": [
+     1.93,
+     3.49
+    ],
+    "hits": 125,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.4
+   }
+  },
+  "ens_bt_t": {
+   "2016-2018": {
+    "lift": 2.33,
+    "ci95_cluster": [
+     1.77,
+     3.46
+    ],
+    "hits": 62,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.93
+   },
+   "2019-2020": {
+    "lift": 1.41,
+    "ci95_cluster": [
+     1.01,
+     2.72
+    ],
+    "hits": 37,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.13
+   },
+   "2021-2022": {
+    "lift": 1.28,
+    "ci95_cluster": [
+     0.39,
+     7.8
+    ],
+    "hits": 10,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.48
+   },
+   "2016-2020": {
+    "lift": 1.87,
+    "ci95_cluster": [
+     1.44,
+     2.98
+    ],
+    "hits": 99,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.36
+   },
+   "2016-2022": {
+    "lift": 1.8,
+    "ci95_cluster": [
+     1.34,
+     3.13
+    ],
+    "hits": 109,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.69
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.1,
+    "ci95_cluster": [
+     1.66,
+     3.12
+    ],
+    "hits": 111,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.32
+   }
+  },
+  "ens_bt_b": {
+   "2016-2018": {
+    "lift": 2.36,
+    "ci95_cluster": [
+     1.74,
+     3.86
+    ],
+    "hits": 63,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 2.18
+   },
+   "2019-2020": {
+    "lift": 1.83,
+    "ci95_cluster": [
+     1.28,
+     3.63
+    ],
+    "hits": 48,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.1
+   },
+   "2021-2022": {
+    "lift": 1.53,
+    "ci95_cluster": [
+     0.55,
+     9.18
+    ],
+    "hits": 12,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.16
+   },
+   "2016-2020": {
+    "lift": 2.1,
+    "ci95_cluster": [
+     1.56,
+     3.5
+    ],
+    "hits": 111,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.52
+   },
+   "2016-2022": {
+    "lift": 2.03,
+    "ci95_cluster": [
+     1.45,
+     3.62
+    ],
+    "hits": 123,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.69
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.37,
+    "ci95_cluster": [
+     1.89,
+     3.61
+    ],
+    "hits": 125,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.39
+   }
+  },
+  "ens_b_t": {
+   "2016-2018": {
+    "lift": 2.29,
+    "ci95_cluster": [
+     1.66,
+     3.6
+    ],
+    "hits": 61,
+    "expected": 26.7,
+    "n_clusters": 63,
+    "crash_ratio": 1.93
+   },
+   "2019-2020": {
+    "lift": 1.57,
+    "ci95_cluster": [
+     1.04,
+     3.26
+    ],
+    "hits": 41,
+    "expected": 26.2,
+    "n_clusters": 42,
+    "crash_ratio": 3.24
+   },
+   "2021-2022": {
+    "lift": 1.53,
+    "ci95_cluster": [
+     0.55,
+     8.38
+    ],
+    "hits": 12,
+    "expected": 7.8,
+    "n_clusters": 12,
+    "crash_ratio": 3.44
+   },
+   "2016-2020": {
+    "lift": 1.93,
+    "ci95_cluster": [
+     1.4,
+     3.2
+    ],
+    "hits": 102,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.39
+   },
+   "2016-2022": {
+    "lift": 1.88,
+    "ci95_cluster": [
+     1.33,
+     3.28
+    ],
+    "hits": 114,
+    "expected": 60.7,
+    "n_clusters": 85,
+    "crash_ratio": 2.7
+   },
+   "2016-2020_size_neutral": {
+    "lift": 2.08,
+    "ci95_cluster": [
+     1.59,
+     3.33
+    ],
+    "hits": 110,
+    "expected": 52.8,
+    "n_clusters": 81,
+    "crash_ratio": 2.46
+   }
+  }
+ },
+ "by_year": {
+  "2016": {
+   "lift": 1.73,
+   "ci95_cluster": [
+    0.9,
+    4.43
+   ],
+   "hits": 11,
+   "expected": 6.4,
+   "n_clusters": 17,
+   "crash_ratio": 3.81
+  },
+  "2017": {
+   "lift": 2.79,
+   "ci95_cluster": [
+    1.41,
+    3.82
+   ],
+   "hits": 21,
+   "expected": 7.5,
+   "n_clusters": 31,
+   "crash_ratio": 1.75
+  },
+  "2018": {
+   "lift": 2.98,
+   "ci95_cluster": [
+    1.94,
+    5.13
+   ],
+   "hits": 38,
+   "expected": 12.8,
+   "n_clusters": 44,
+   "crash_ratio": 2.33
+  },
+  "2019": {
+   "lift": 1.93,
+   "ci95_cluster": [
+    1.28,
+    4.28
+   ],
+   "hits": 28,
+   "expected": 14.5,
+   "n_clusters": 34,
+   "crash_ratio": 3.0
+  },
+  "2020": {
+   "lift": 1.72,
+   "ci95_cluster": [
+    1.02,
+    3.71
+   ],
+   "hits": 20,
+   "expected": 11.7,
+   "n_clusters": 24,
+   "crash_ratio": 3.39
+  },
+  "2021": {
+   "lift": 0.45,
+   "ci95_cluster": [
+    0.0,
+    0.53
+   ],
+   "hits": 3,
+   "expected": 6.7,
+   "n_clusters": 9,
+   "crash_ratio": 4.2
+  },
+  "2022": {
+   "lift": 7.11,
+   "ci95_cluster": [
+    1.25,
+    16.72
+   ],
+   "hits": 8,
+   "expected": 1.1,
+   "n_clusters": 8,
+   "crash_ratio": 3.06
+  }
+ },
+ "event": {
+  "share_flagged_top100": 0.178,
+  "share_flagged_all": 0.12,
+  "share_flagged_positive_months": 0.133,
+  "base_rate_flagged": 0.0102,
+  "base_rate_unflagged": 0.009,
+  "lift_excluding_flagged_2016_2020": {
+   "lift": 2.13,
+   "ci95_cluster": [
+    1.59,
+    3.56
+   ],
+   "hits": 107,
+   "expected": 50.2,
+   "n_clusters": 78,
+   "crash_ratio": 2.38
+  },
+  "lift_excluding_flagged_2016_2022": {
+   "lift": 2.04,
+   "ci95_cluster": [
+    1.48,
+    3.64
+   ],
+   "hits": 119,
+   "expected": 58.2,
+   "n_clusters": 82,
+   "crash_ratio": 2.63
+  }
+ },
+ "label_lag": {
+  "n_cases": 231,
+  "lag_quantiles_years_cases_ending_<=2014": {
+   "0.25": 1.63,
+   "0.5": 2.06,
+   "0.75": 2.51,
+   "0.9": 2.94
+  },
+  "implied_completeness_by_window_year": {
+   "2014": 1.0,
+   "2015": 1.0,
+   "2016": 1.0,
+   "2017": 1.0,
+   "2018": 1.0,
+   "2019": 1.0,
+   "2020": 1.0,
+   "2021": 1.0,
+   "2022": 1.0,
+   "2023": 0.959,
+   "2024": 0.633,
+   "2025": 0.184
+  },
+  "cases_by_end_year": {
+   "2000": 1,
+   "2006": 2,
+   "2007": 2,
+   "2008": 6,
+   "2009": 3,
+   "2010": 6,
+   "2011": 2,
+   "2012": 9,
+   "2013": 8,
+   "2014": 10,
+   "2015": 45,
+   "2016": 21,
+   "2017": 24,
+   "2018": 27,
+   "2019": 28,
+   "2020": 18,
+   "2021": 7,
+   "2022": 6,
+   "2023": 2,
+   "2024": 3,
+   "2025": 1
+  },
+  "median_lag_by_pub_year": {
+   "2001": 1.28,
+   "2007": 1.15,
+   "2008": 0.96,
+   "2009": 1.23,
+   "2010": 1.17,
+   "2011": 1.36,
+   "2012": 2.27,
+   "2013": 2.41,
+   "2014": 2.06,
+   "2015": 1.88,
+   "2016": 1.21,
+   "2017": 1.65,
+   "2018": 2.33,
+   "2019": 2.81,
+   "2020": 2.77,
+   "2021": 2.64,
+   "2022": 3.47,
+   "2023": 4.63,
+   "2024": 4.31,
+   "2025": 5.8,
+   "2026": 2.08
+  }
+ },
+ "selection_check": {
+  "best_on_2016_2018": "ens_bt_t_b(已选)",
+  "its_2019_2020": {
+   "lift": 1.83,
+   "ci95_cluster": [
+    1.28,
+    3.61
+   ],
+   "hits": 48,
+   "expected": 26.2,
+   "n_clusters": 42,
+   "crash_ratio": 3.24
+  },
+  "chosen_ens_2019_2020": {
+   "lift": 1.83,
+   "ci95_cluster": [
+    1.28,
+    3.61
+   ],
+   "hits": 48,
+   "expected": 26.2,
+   "n_clusters": 42,
+   "crash_ratio": 3.24
+  },
+  "median_variant_2019_2020": 1.79
+ }
+}

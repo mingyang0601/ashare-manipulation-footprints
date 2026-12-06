@@ -1,0 +1,182 @@
+{
+ "anhui": {
+  "code": "c103978",
+  "channelId": "1d14687d160f4fe09642c86fc33501bd",
+  "total": 527
+ },
+ "beijing": {
+  "code": "c103560",
+  "channelId": "313639c4d05a43e5b86b1f356066f22d",
+  "total": 1309
+ },
+ "chongqing": {
+  "code": "c104814",
+  "channelId": "c28e1398b3054af694b769291a1c8952",
+  "total": 345
+ },
+ "dalian": {
+  "code": "c104244",
+  "channelId": "d5247fa1384f4a46b17f2d33f025bdca",
+  "total": 259
+ },
+ "fujian": {
+  "code": "c104054",
+  "channelId": "ca335b3bbc51408da8a64f89bce67c95",
+  "total": 348
+ },
+ "gansu": {
+  "code": "c104586",
+  "channelId": "7a78277d94df4057a9ad6cb9db7fca2a",
+  "total": 150
+ },
+ "guangdong": {
+  "code": "c104548",
+  "channelId": "a281797dea33433e93c30bcc4fa2e907",
+  "total": 1239
+ },
+ "guangxi": {
+  "code": "c104662",
+  "channelId": "cad5c39b4cae415fb576ceffc5d197ec",
+  "total": 279
+ },
+ "guizhou": {
+  "code": "c104852",
+  "channelId": "1d15ee7b6389461eb45b7de8fc742615",
+  "total": 248
+ },
+ "hainan": {
+  "code": "c104738",
+  "channelId": "aa24b402e1df434bbb68baa256fef9d4",
+  "total": 302
+ },
+ "hebei": {
+  "code": "c103636",
+  "channelId": "9b55d0917b8c45239e04815ad7d684dd",
+  "total": 78
+ },
+ "heilongjiang": {
+  "code": "c103826",
+  "channelId": "19044145cb714a7cbd9cad1b2a810809",
+  "total": 304
+ },
+ "henan": {
+  "code": "c104282",
+  "channelId": "fa3997ef7b7549049b59451451e03623",
+  "total": 447
+ },
+ "hubei": {
+  "code": "c104396",
+  "channelId": "a4478a6efb074823959f782bf7ad23c2",
+  "total": 530
+ },
+ "hunan": {
+  "code": "c104472",
+  "channelId": "53d1eac8c4c145db8ca62c99bda5c058",
+  "total": 292
+ },
+ "jiangsu": {
+  "code": "c103902",
+  "channelId": "47d5896f8fc1486c89208dbdf00e937b",
+  "total": 351
+ },
+ "jiangxi": {
+  "code": "c104168",
+  "channelId": "d7cae17b8d824e768ec1f7e86fd7f36a",
+  "total": 373
+ },
+ "jilin": {
+  "code": "c103788",
+  "channelId": "ee414472c92443479e16c250e69840e1",
+  "total": 317
+ },
+ "liaoning": {
+  "code": "c103750",
+  "channelId": "25ae72513b9a4e96a18823d4b1844f22",
+  "total": 236
+ },
+ "neimenggu": {
+  "code": "c103712",
+  "channelId": "afc4ff6ea7644244ba66b79b296aaa36",
+  "total": 160
+ },
+ "ningbo": {
+  "code": "c104130",
+  "channelId": "da83ebb77019448c912dbcdec571d3d7",
+  "total": 304
+ },
+ "ningxia": {
+  "code": "c104434",
+  "channelId": "9e622bf25828428996182a74dea32057",
+  "total": 122
+ },
+ "qingdao": {
+  "code": "c104016",
+  "channelId": "47f0814210b64db681be188da7f21b22",
+  "total": 227
+ },
+ "qinghai": {
+  "code": "c104510",
+  "channelId": "1747a405d9a6437e8688f25c48c6205a",
+  "total": 60
+ },
+ "shaanxi": {
+  "code": "c104624",
+  "channelId": "00d7790e259b4d3dbaefe2935b1ec05f",
+  "total": 155
+ },
+ "shandong": {
+  "code": "c104206",
+  "channelId": "4bd2094f91c14fcc84ffc4df0cd29d2b",
+  "total": 469
+ },
+ "shanghai": {
+  "code": "c103864",
+  "channelId": "0dd09598f7f2470fb269732ec5b8ddc8",
+  "total": 2053
+ },
+ "shanxi": {
+  "code": "c103674",
+  "channelId": "94bf3c5d8e5b4265a7916f19fb8b65ef",
+  "total": 277
+ },
+ "shenzhen": {
+  "code": "c104320",
+  "channelId": "51840ec0710b4221b27cf3f7d52c0781",
+  "total": 2065
+ },
+ "sichuan": {
+  "code": "c104890",
+  "channelId": "88a03b16f60e4d16a62bd494d6530495",
+  "total": 394
+ },
+ "tianjin": {
+  "code": "c103598",
+  "channelId": "882ff9eb82b346999ab45e9a597bc461",
+  "total": 313
+ },
+ "xiamen": {
+  "code": "c104092",
+  "channelId": "b5eabe7e6d0847ebae3ea9b1abd2a230",
+  "total": 484
+ },
+ "xinjiang": {
+  "code": "c104358",
+  "channelId": "baa8f6e40657486bb0d7cc8525c857e6",
+  "total": 268
+ },
+ "xizang": {
+  "code": "c104700",
+  "channelId": "da2deae04a2a412e896d05d31b603804",
+  "total": 82
+ },
+ "yunnan": {
+  "code": "c104776",
+  "channelId": "0ce80bd1aaae430c8511b1a282e582f8",
+  "total": 46
+ },
+ "zhejiang": {
+  "code": "c103940",
+  "channelId": "ac4e1875e53f4cb185195265376c8550",
+  "total": 1098
+ }
+}

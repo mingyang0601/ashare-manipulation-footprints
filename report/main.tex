@@ -1,0 +1,299 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{fontspec}
+\setmainfont{Inter}[Scale=0.92, ItalicFont=Inter Italic, BoldFont=Inter SemiBold, BoldItalicFont=Inter SemiBold Italic]
+\setsansfont{Inter}[Scale=0.92, BoldFont=Inter SemiBold]
+\newfontfamily\cjk{Noto Sans CJK SC}[Scale=0.9]
+\usepackage[letterpaper,margin=0.95in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8984}
+\definecolor{accent}{HTML}{2A78D6}
+\definecolor{panel}{HTML}{F4F3F0}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\usepackage[font={small,color=ink2},labelfont={bf,color=ink},labelsep=period,skip=4pt]{caption}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Footprints of manipulation in China's A-share market}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\newcommand{\repourl}{https://github.com/}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\newcommand{\x}{$\times$}
+
+\begin{document}
+\color{ink}
+
+{\color{muted}\small Independent research project \quad·\quad November 2026}\\[4pt]
+{\LARGE\bfseries Footprints of Manipulation in China's A-Share Market}\\[3pt]
+{\large\color{ink2}Phase-level labels from enforcement records, and what they can and cannot predict}\\[8pt]
+{\normalsize Mingyang (Alex) Chen \quad{\color{muted}·}\quad Emory University}\\[2pt]
+{\small\color{ink2}Code, labels and aggregate results: open-source repository \texttt{ashare-manipulation-footprints}}
+
+\vspace{6pt}
+\noindent\colorbox{panel}{\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{4pt}
+\textbf{Summary.} I turn 25 years of Chinese regulators' manipulation penalty decisions into a dataset of 1,170 dated, phase-level labels (which stock, when it was accumulated, pumped, supported or dumped, and how), check them by hand, and ask three questions: what manipulation looks like in daily market data, whether it can be flagged before regulators act, and whether that is worth anything to an investor.
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item \textbf{Footprints are real but not the textbook ones.} Distribution shows up as heavy selling on about 4\x{} normal turnover; pumps as wide intraday ranges and turnover surges. Accumulation is buying \emph{while pushing the price up} (77\% of accumulation windows rise), not the ``sideways volume'' pattern traders look for.
+\item \textbf{Detection works for slow ``control'' schemes, not for one-day ones.} A monthly model trained only on cases published before each test year puts later-penalised stock-months in its top 100 at \textbf{2.23\x{} the random rate} (2016--2020; 95\% CI 1.60--3.17, resampling whole decisions), 2.38\x{} after removing size. Multi-day control schemes: 2.71\x{}. One-day pumps, spoofing and scalping: 1.25\x{}, not detectable (CI 0.71--4.48). After accounting for model selection, a conservative out-of-sample estimate is about 1.8\x{}. Of the schemes running in 2016--2020, 24\% were in the top 100 while active (15\% by chance), a median 4.7 years before the penalty was published.
+\item \textbf{The score is two signals.} The part explained by known anomalies (short-term reversal, lottery-like stocks, volatility, turnover, size) predicts crashes (3.45\x{} the market's 3-month crash rate) but detects manipulation weakly (1.59\x{}). The manipulation-specific remainder detects better (2.72\x{}) but carries little crash information (1.21\x{}).
+\item \textbf{It is a detection tool, not an alpha source.} Buying the highest-scoring small caps loses 16.1\% a year against their peers (Newey--West \emph{t} = −7.3). Excluding them from a small-cap portfolio adds 0.90\% a year (\emph{t} = 3.7) and trims limit-down exposure, but the gain disappears once known factors are removed.
+\item \textbf{The binding constraint is the label supply.} Penalties now arrive a median 4--5 years after a scheme ends, and most 2025 decisions no longer name the stock, so the labelled record effectively stops around 2020.
+\end{itemize}\vspace{1pt}}}
+
+\section{Why this question}
+
+In A-share slang a \emph{zhuang} stock ({\cjk 庄股}) is one controlled by a ``dealer'' who quietly builds a position, pushes the price up with coordinated trading and attention, then sells into the buyers it attracted. The market is retail-heavy, small caps are thinly held, and price limits stretch every move over several days, which together make the pattern common enough that the China Securities Regulatory Commission (CSRC) handled 85 manipulation cases in 2025 alone.\footnote{CSRC 2025 enforcement summary, as reported by Cailian Press: \url{https://www.cls.cn/detail/2347509}.}
+
+Two things make this a good research problem rather than a folk theory. First, every penalty decision is published, and most describe \emph{exactly} what happened: the accounts' share of volume, the dates of each phase, the order types used. That is a labelled dataset waiting to be built. Second, the question has a clean, falsifiable form: using only information available at the time, can a model flag the stocks that regulators will later find were manipulated, and at what rate compared with chance?
+
+Earlier machine-learning work on CSRC cases \citep{liu2021} trains classifiers on a few years of cases with balanced samples and reports accuracy. This project differs in four ways: labels are \textbf{phase-level} and span 2001--2026; every model is trained \textbf{as of} the date it would have been used; performance is reported against the \textbf{true base rate} (under 1\% of stock-months); and the score is \textbf{decomposed} against known return anomalies before any claim about value is made.
+
+\section{Data}
+
+\subsection{From penalty decisions to labels}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\footnotesize, align=center},
+  box/.style={draw=muted!60, fill=panel, rounded corners=2pt, minimum height=10mm, text width=32mm, inner sep=3pt},
+  hi/.style={box, draw=accent, fill=accent!8},
+  arr/.style={-{Stealth[length=2mm]}, color=ink2, line width=0.6pt}]
+\node[box] (a) {5,191 penalty decisions\\CSRC + 36 bureaus};
+\node[box, right=of a] (b) {283 manipulation\\decisions (statute filter)};
+\node[box, right=of b] (c) {LLM extraction: stock,\\phase, dates, methods};
+\node[hi, right=of c] (d) {1,170 phase labels\\on 704 stocks, audited};
+\node[box, below=7mm of a] (e) {Daily bars, 2007--2026\\≈5,500 stocks};
+\node[box, right=of e] (f) {Holders, Dragon-Tiger\\list, pledges, lock-ups};
+\node[box, right=of f] (g) {Monthly features\\(as of each month-end)};
+\node[hi, right=of g] (h) {As-of models\\and evaluation};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (e) -- (f); \draw[arr] (f) -- (g); \draw[arr] (g) -- (h); \draw[arr] (d) -- (h);
+\end{tikzpicture}
+\caption{Pipeline. Every step is scripted; market data are downloaded, not redistributed.}
+\end{figure}
+
+I scraped every administrative penalty decision published by the CSRC and its 36 regional bureaus (5,191 documents, including scanned attachments converted to text) and kept those that cite the market-manipulation articles of the Securities Law (Art.~55 of the 2019 law, Art.~77 of 2005, Art.~71 of 1998): 283 decisions. A language model then read each decision under a fixed schema and returned, for every manipulated security, the phases the regulator describes (accumulate, pump, distribute, support, depress, or a single overall window), their exact dates, the methods cited (continuous trading, wash trading, spoofing, limit-up locking, closing-auction pumping, scalping) and a short evidence quote. Stock names were mapped to codes with a dated name history, so that a company renamed in 2019 is matched to the right ticker for a 2016 scheme. The result is 1,170 labelled windows on 704 stocks from 231 decisions; no personal names are kept.
+
+\textbf{Audit.} Programmatic checks on all 1,184 extracted windows found the stock name in the source text 99.7\% of the time, the start date 100\% and the end date 99.0\%. I then read the source for a stratified random sample of 26 windows: the stock was right in 26/26 (Wilson lower bound 0.87), and the dates and phase matched the text in 24/26 (95\% CI 0.76--0.98). The two date errors are windows that are too wide (nine separate trading days merged into one four-month window; a 26-stock case window assigned to one stock), which dilutes rather than invents signal.
+
+\subsection{Market data and the panel}
+
+Daily prices, volumes and turnover for about 5,500 stocks (2007--2026) come from public quote services; shareholder counts, the exchanges' daily Dragon-Tiger list of unusual trades, top-10 float holders, pledges and lock-up expiries are aligned to their announcement dates. Every feature is a cross-sectional percentile computed from data available at month-end, giving 763,628 stock-months. A stock-month is \emph{positive} if it overlaps a labelled window; under 1\% are.
+
+\subsection{The labels arrive late, and are drying up}\label{sec:lag}
+
+Two features of the label supply shape everything that follows. Regulators now publish decisions years after a scheme ends, so the most recent schemes in the data are the least complete; and since 2025 most decisions describe the trading but no longer name the stock, so new decisions add few usable labels. I therefore evaluate on 2016--2020, report later years separately, and treat every hit rate as a lower bound.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig6_label_lag.pdf}
+\caption{Years from the end of a scheme to the published decision. For decisions published in 2023--24 the median is 4.3--4.6 years; among schemes that ended in 2018--19, 51\% were published more than four years later. Most 2025 decisions also stop naming the stock (4 of 16 in my scrape), so post-2020 periods cannot yet be evaluated.}
+\end{figure}
+
+\section{What manipulation looks like in daily data}
+
+For every labelled window I compute the same statistics for \emph{all} stocks over exactly the same trading days, and report where the penalised stock ranks within its float-cap decile (0.5 means no different from peers). Confidence intervals resample whole decisions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig1_case_study.pdf}
+\caption{One case from the dataset (CSRC decision published 24 March 2022). Phase dates are the regulator's. During ``accumulation'' the accounts built a position of 11\% of the float while the price drifted; the pump lifted it by about a third in 12 trading days; distribution began with two limit-down sessions on 30 and 31 October and was complete by 1 November.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_phase_footprints.pdf}
+\caption{Percentile of the penalised stock against same-size peers over the exact phase window. Bold: 95\% CI excludes 0.5.}
+\end{figure}
+
+Three patterns stand out. \textbf{Distribution} is the clearest: prices fall (0.21) on turnover about four times the stock's own norm, with high-volume down days (0.74), long upper shadows and more limit-downs. \textbf{Pumps} are mostly short (median one trading day) and show up as wide intraday ranges (0.80), turnover surges (0.76) and long lower shadows (0.71), the trace of intraday dips bought back. \textbf{Accumulation} contradicts the folk picture: 77\% of accumulation windows rise, and the ``heavy volume in a narrow range'' signature traders look for is \emph{below} average (0.36). Schemes build positions by buying aggressively, not by absorbing supply quietly.
+
+Daily data also identify some \emph{methods}. Where the decision cites limit-up locking, the share of limit-up days is at the 0.76 percentile versus 0.52 in other cases; where it cites closing-auction pumping, closes at the high are at 0.59 versus 0.52, the daily trace of the closing-price manipulation documented in other markets \citep{cfp2014}. Wash trading barely registers (0.60 versus 0.55) and spoofing does not at all; both need order-level data.
+
+\section{Can it be detected in advance?}\label{sec:detect}
+
+\subsection{Design}
+
+Each year from 2016 to 2026, LightGBM models are trained on all earlier months, using as positives only the cases \emph{published} before that year, and score every stock at each month-end. The headline metric is \textbf{lift}: the share of later-penalised stock-months among the model's top 100, divided by the share in the whole cross-section. Intervals come from a bootstrap that resamples whole decisions, because one scheme contributes many correlated stock-months. Results are reported on 2016--2020; later years are shown but their labels are incomplete (Section~\ref{sec:lag}).
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering\small
+\caption{Lift of the top 100 over random, all eleven variants tried. 2016--18 is the window on which the reported ensemble was chosen; 2019--20 comes after that choice.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Feature set & 2016--18 & 2019--20 & 2016--20 [95\% CI] & 2016--20, size-neutral \\
+\midrule
+Price/volume, holders, Dragon-Tiger list (base) & 2.48 & 1.79 & 2.14 [1.63, 2.89] & 2.23 \\
+Base + manipulation footprints & 2.40 & 1.95 & 2.18 [1.63, 3.02] & 2.37 \\
+Footprints + size only & 2.36 & 1.49 & 1.93 [1.40, 2.72] & 2.04 \\
+Without smoothness/autocorrelation, + control data & 1.91 & 1.79 & 1.85 [1.24, 2.85] & 1.84 \\
+Without smoothness/autocorrelation & 1.80 & 1.68 & 1.74 [1.31, 2.41] & 2.14 \\
+All features + control data & 1.88 & 1.72 & 1.80 [1.13, 2.81] & 2.08 \\
+\textbf{Three-model ensemble (reported)} & \textbf{2.63} & \textbf{1.83} & \textbf{2.23 [1.60, 3.17]} & \textbf{2.38} \\
+Four other ensembles & 2.29--2.40 & 1.41--1.95 & 1.87--2.18 & 2.08--2.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig3_lift_by_year.pdf}
+\caption{Lift by test year. Every year with complete labels has a point estimate above 1; 2021--22 have too few labelled cases to say anything.}
+\end{figure}
+
+\textbf{How much of 2.23\x{} is real?} The reported ensemble happened to be the best variant on 2016--18. On 2019--20 it scores 1.83\x{} (CI 1.11--3.58), in line with the median variant (1.79\x{}). I treat \textbf{about 1.8\x{}} as the honest out-of-sample number.
+
+\textbf{Is it just takeover and restructuring stocks?} Smooth, one-directional price paths also come from tender offers and restructurings. Removing every stock-month with a trading suspension of five or more days in the previous six months, or two or more one-price limit-up days in the previous month (the usual trace of such news), leaves the lift at 2.13\x{} (CI 1.52--3.12). Smoothness does carry information (dropping it lowers the raw lift from 2.18 to 1.74), so it stays in the model but is never shown as evidence for an individual stock.
+
+\textbf{Which schemes?} Splitting the labels by type, multi-day ``control'' schemes (at least 20 days of windows, continuous or wash trading or price support) are detected at 2.71\x{} (CI 2.04--3.61; 2.77\x{} size-neutral). Short schemes (windows of five days or less, or scalping and spoofing only) come in at 1.25\x{} with a CI of 0.71--4.48: no detectable effect at this sample size. That matches the footprints: a one-day pump leaves little in month-end data.
+
+\textbf{In absolute terms} the rate stays low. Historically, about 1.9\% of stock-months ranked in the top 50 fell inside a later-penalised scheme, against 0.9\% overall. A high score is a reason to look closer, never a finding.
+
+\subsection{How early?}
+
+Lift counts stock-months. A surveillance team, or an investor doing due diligence, asks a different question: of the schemes later penalised, how many did the model flag while they were running, and how long before the regulator published? For each of the 309 schemes (one stock in one decision) active in 2016--2020, I check whether the stock was in the model's top 100 at the end of at least one month in which the scheme was active. 73 schemes (24\%) were, against 46 expected by chance (15\%): 1.57\x{} (95\% CI 1.19--2.14, resampling whole decisions). For multi-day control schemes the rate is 37\% against 21\% expected (1.78\x{}, CI 1.39--2.23); for short schemes the difference is not detectable at this sample size (1.23\x{}, CI 0.71--4.24). The ratio is below the 2.23\x{} lift because hits cluster: some schemes are flagged in several months, most in none. The first flag came a median 4.7 years before the decision was published (interquartile range 3.2--5.9 years), mostly because enforcement is slow.
+
+\begin{table}[H]
+\centering\small
+\caption{Five flagged schemes: for each year 2016--2020, the scheme flagged earliest in that year. Names as written in the decisions. A stock named in a decision does not imply wrongdoing by the listed company, which is usually not a party to the case.}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Stock & Scheme (regulator's dates) & First in top 100 & Decision published & Lead, years \\
+\midrule
+600415 {\cjk 小商品城} & 2016-02-04 to 2016-06-23 & Mar 2016 & 2017-03-10 & 0.9 \\
+600393 {\cjk 粤泰股份} & 2017-01-13 to 2017-01-16 & Jan 2017 & 2020-05-22 & 3.3 \\
+000673 {\cjk 当代东方} & 2017-08-23 to 2018-08-15 & Jan 2018 & 2023-07-07 & 5.4 \\
+603822 {\cjk 嘉澳环保} & 2019-01-14 to 2019-02-15 & Jan 2019 & 2021-12-06 & 2.8 \\
+002647 {\cjk 仁东控股} & 2019-06-03 to 2020-12-29 & Jan 2020 & 2021-09-23 & 1.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two signals inside one score}
+
+Each month I regress the score's percentile on seven known anomalies (short-term reversal, recent limit-ups, idiosyncratic volatility, turnover level and change, illiquidity, size) and split it into the fitted part and the residual.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig4_decomposition.pdf}
+\caption{Left: lift for later penalties, 2016--2020. Right: share of the top 100 falling more than 30\% within three months, relative to all stocks.}
+\end{figure}
+
+The two parts do different jobs. The \textbf{known-factor part} is what flags violent, lottery-like stocks: it predicts crashes (3.45\x{}) but is a weak detector (1.59\x{}). The \textbf{manipulation-specific part} picks a quieter set of stocks (on average only 7 of its top 100 overlap the full score's top 100 each month) and finds later-penalised schemes better (2.72\x{}, CI 2.09--3.49; 2.40\x{} in 2019--20) while saying little about crashes (1.21\x{}).
+
+\section{Is it worth anything to an investor?}
+
+Portfolios are formed at each month-end from 2016 to 2026 and held for a month, equal-weighted, net of 0.35\% round-trip costs, against the equal-weighted return of the same size band (small caps: float-cap rank 1801--3800; mid caps: 801--1800). The MDE is the smallest annual effect detectable at 5\% significance with 80\% power (2.8 standard errors).
+
+\begin{table}[H]
+\centering\small
+\caption{\label{tab:trade}Annualised excess return over the size band, formation months 2016-01 to 2026-10 (130 months; the last holding period is cut off at the end of the data, 6 November 2026). \emph{t}: Newey--West, 3 lags.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Portfolio & Excess, \%/yr & \emph{t} & MDE, \%/yr & Months positive \\
+\midrule
+Small caps, exclude top 10\% & +0.90 & 3.66 & 0.69 & 61\% \\
+\quad 2016--2020 & +0.64 & 2.19 & 0.82 & 62\% \\
+\quad 2021--2026 & +1.12 & 3.01 & 1.04 & 60\% \\
+Mid caps, exclude top 10\% & +0.30 & 0.95 & 0.88 & 50\% \\
+Small caps, exclude top 10\% of the manipulation-specific part & −0.66 & −4.44 & 0.41 & 32\% \\
+\midrule
+Small caps, buy top 10\% (``follow the dealer'') & −16.1 & −7.26 & 6.2 & 23\% \\
+\quad by pump profile & −25.5 & −6.89 & 10.4 & 22\% \\
+\quad by limit-up profile & −18.3 & −9.20 & 5.6 & 21\% \\
+\quad by distribution profile & −8.0 & −3.35 & 6.7 & 34\% \\
+\quad by textbook-accumulation profile & −11.1 & −5.48 & 5.7 & 30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig5_tradability.pdf}
+\caption{Cumulative excess return over the small-cap band. Left: buying the highest-scoring 10\%. Right: holding the band without its highest-scoring 10\%, by the full score and by the manipulation-specific part alone.}
+\end{figure}
+
+\textbf{Following loses, in every phase.} Buying what looks like a scheme in progress (any phase profile, including textbook accumulation) underperforms by 8--26\% a year. This is consistent with evidence that retail investors are the counterparty to Chinese manipulation schemes \citep{titman2021}.
+
+\textbf{Avoiding helps a little, for known reasons.} Dropping the top 10\% from a small-cap portfolio adds 0.90\% a year and cuts the share of holdings that hit a limit-down the next month from 7.0\% to 6.5\% (the excluded group's rate is 11.8\%). But excluding on the manipulation-specific part alone \emph{loses} 0.66\% a year after costs, roughly zero before costs. The gain therefore comes from short-term reversal, lottery-like and high-turnover stocks, which a portfolio can avoid directly without any manipulation model. In mid caps the effect is not detectable at an MDE of 0.88\% a year.
+
+\textbf{Shorting is not a realistic use.} Securities lending for these names is scarce or unavailable and was tightened further in 2023--24, and limit-up squeezes make short positions fragile.
+
+\textbf{Bottom line:} the model is useful for what it was built for (finding schemes, due diligence, investor protection), not as a return signal.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Labels cover only schemes that were penalised and named}, so measured precision is a lower bound and recent years are incomplete (Section~\ref{sec:lag}).
+\item \textbf{Daily data only.} Wash trading and spoofing need order-level data. Free 5-minute bars (BaoStock) start between 2019 and 2021 and cover few labelled windows; the Wind API requires a separate entitlement.
+\item \textbf{Monthly scoring} misses schemes that start and end within a month, the same gap seen in the short-scheme results.
+\item \textbf{Look-ahead in the analysis, not the models.} The ensemble was chosen after seeing 2016--2020 results, and the phase profiles in Table~\ref{tab:trade} were defined from footprints measured on cases from all years. The selection check in Section~\ref{sec:detect} bounds the first; the second affects only the by-phase rows of Table~\ref{tab:trade}.
+\end{itemize}
+
+\section{Responsible use}
+
+This project publishes methods, code, labels derived from public penalty decisions, and aggregate results. It does \textbf{not} publish scores or lists for currently traded stocks: a model with a 2\% hit rate would mislabel the other 98\%, and flagging listed companies as likely manipulated can mislead investors and damage reputations. A stock appearing in a penalty decision does not imply wrongdoing by the listed company, which is usually not a party to the case. No personal names are stored. Nothing here is investment advice.
+
+\section{What comes next}
+
+\begin{itemize}
+\item \textbf{A registered forward test.} Scores for October 2026 were frozen on 23 November 2026 (SHA-256 recorded) before any later prices were seen; limit-event calibration and crash rates will be checked in February 2027 and later penalties in 2029, and reported in aggregate whatever they show.
+\item \textbf{New labels.} The exchanges' weekly supervision bulletins and listed companies' investigation notices are faster than penalty decisions; neither replaces them yet, but they could cover 2021 onward. Regulatory attention itself changes trading in targeted stocks \citep{wang2025}, which any such label has to account for.
+\item \textbf{Intraday data} to test the methods daily bars cannot see: closing-auction pumps, wash trades, limit-up locking.
+\item \textbf{A cross-market comparison.} The same pipeline applied to U.S. SEC trading suspensions asks how price limits and short-sale access change where manipulation leaves its trace.
+\end{itemize}
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem[Liu et al.(2021)]{liu2021} Liu, Q., Wang, C., Zhang, P. and Zheng, K. (2021). Detecting stock market manipulation via machine learning: Evidence from China Securities Regulatory Commission punishment cases. \emph{International Review of Financial Analysis} 78.
+\bibitem[Titman et al.(2021)]{titman2021} Titman, S., Wei, C. and Zhao, B. (2021). Corporate actions and the manipulation of retail investors in China: An analysis of stock splits. NBER Working Paper 29212.
+\bibitem[Comerton-Forde and Putni\c{n}\v{s}(2014)]{cfp2014} Comerton-Forde, C. and Putni\c{n}\v{s}, T. (2014). Stock price manipulation: Prevalence and determinants. \emph{Review of Finance} 18(1).
+\bibitem[Wang et al.(2025)]{wang2025} Wang, Y., Luo, Y., Ni, C. and Hong, J. (2025). Does regulatory attention towards trading manipulation curb stock price volatility? \emph{Accounting \& Finance} 65(3).
+\end{thebibliography}
+
+\normalsize
+\appendix
+\section{Methods detail}
+
+\textbf{Universe.} A-share common stocks listed for at least 120 trading days with at least 10 trading days in the month; 2007-07 to 2026-10.
+
+\textbf{Features} (monthly cross-sectional percentiles, data up to month-end only).
+\emph{Price and volume:} 20/60/120-day returns, excess return, $R^2$ against the market, idiosyncratic volatility, turnover and its change, Amihud illiquidity, limit-up counts, closes at the high, overnight returns, path smoothness, return autocorrelation, price--volume correlation, drawdown, float cap, price.
+\emph{Holders and attention:} change and streak in shareholder count; Dragon-Tiger list appearances and net buying.
+\emph{Manipulation footprints:} cumulative turnover, turnover per unit of price range, turnover relative to the stock's own norm, intraday range, oscillation, upper and lower shadows, intraday plunge-and-recovery days, low-volume pullbacks, high-volume down days near highs, failed limit-ups, gap-up-and-fade days, closes at the high, limit-up streaks, limit-downs, volume spikes, volume spikes with flat prices, chip-distribution width and profit ratio.
+\emph{Control (tested, not in the reported ensemble):} individuals among the top-10 float holders and their presence across stocks, pledge ratio and change, upcoming lock-up expiries, private placements.
+
+\textbf{Models.} LightGBM (binary; learning rate 0.03, 15 leaves, 200 minimum leaf size, 0.8 feature and bagging fractions, L2 5, 300 rounds), positives re-weighted to balance the classes. The reported ensemble averages the monthly percentile ranks of three models: base, base + footprints, footprints + size.
+
+\textbf{Evaluation.} Lift@100 $= \sum_m \text{positives in top 100}_m \big/ \sum_m (\text{positives}_m \times 100/N_m)$. Size-neutral lift ranks within float-cap deciles. Bootstrap: 2,000 resamples of decisions; each positive stock-month is assigned to the earliest-published decision covering it. Event flag: a suspension of $\ge$5 consecutive trading days in the previous 120 days, or $\ge$2 one-price limit-up days in the previous 20.
+
+\textbf{Footprint statistics.} For a window $[s,e]$: return; high--low range; cumulative turnover; turnover divided by $\max(\text{range}, 5\%)$; mean turnover relative to the prior 60-day median; means of intraday range and shadows; shares of days that are limit-up, limit-down, failed limit-up, close-at-high up days, volume $>2.5\times$ median with $|r|<1.5\%$, $r\le-3\%$ on volume $>2\times$ median, gap-up-and-fade, and intraday plunge of $\ge$4\% that recovers to within 1\% of the previous close.
+
+\textbf{Decomposition.} Monthly OLS of the score percentile on percentiles of 20-day return, 20-day limit-up count, 60-day idiosyncratic volatility, 20-day turnover, turnover ratio, Amihud illiquidity and float cap; fitted values and residuals are evaluated as separate scores.
+
+\textbf{Label types.} Per stock and decision: \emph{control} if labelled windows total $\ge$20 days and the methods include continuous trading, wash trading or price support (not scalping alone); \emph{short} if every window is $\le$5 days or the methods are only scalping, spoofing or closing-auction pumping.
+
+\end{document}

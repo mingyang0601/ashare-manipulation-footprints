@@ -1,0 +1,123 @@
+{
+ "window": "2016-01..2020-12",
+ "k": 100,
+ "all": {
+  "schemes": 309,
+  "decisions": 120,
+  "flagged": 73,
+  "flagged_share": 0.236,
+  "expected_random": 46.4,
+  "expected_share": 0.15,
+  "ratio": 1.57,
+  "ratio_ci95_doc": [
+   1.19,
+   2.14
+  ],
+  "lead_years_median": 4.7,
+  "lead_years_iqr": [
+   3.2,
+   5.9
+  ]
+ },
+ "by_type": {
+  "control": {
+   "schemes": 149,
+   "decisions": 98,
+   "flagged": 55,
+   "flagged_share": 0.369,
+   "expected_random": 30.9,
+   "expected_share": 0.207,
+   "ratio": 1.78,
+   "ratio_ci95_doc": [
+    1.39,
+    2.23
+   ],
+   "lead_years_median": 4.8,
+   "lead_years_iqr": [
+    3.2,
+    5.9
+   ]
+  },
+  "short": {
+   "schemes": 127,
+   "decisions": 21,
+   "flagged": 17,
+   "flagged_share": 0.134,
+   "expected_random": 13.8,
+   "expected_share": 0.109,
+   "ratio": 1.23,
+   "ratio_ci95_doc": [
+    0.71,
+    4.24
+   ],
+   "lead_years_median": 3.8,
+   "lead_years_iqr": [
+    3.3,
+    5.9
+   ]
+  }
+ },
+ "examples": [
+  {
+   "code": "600415",
+   "name_in_doc": "小商品城",
+   "window": [
+    "2016-02-04",
+    "2016-06-23"
+   ],
+   "first_in_top100": "2016-03",
+   "decision_published": "2017-03-10",
+   "lead_years": 0.9,
+   "doc_id": "1042724"
+  },
+  {
+   "code": "600393",
+   "name_in_doc": "粤泰股份",
+   "window": [
+    "2017-01-13",
+    "2017-01-16"
+   ],
+   "first_in_top100": "2017-01",
+   "decision_published": "2020-05-22",
+   "lead_years": 3.3,
+   "doc_id": "1042338"
+  },
+  {
+   "code": "000673",
+   "name_in_doc": "当代东方",
+   "window": [
+    "2017-08-23",
+    "2018-08-15"
+   ],
+   "first_in_top100": "2018-01",
+   "decision_published": "2023-07-07",
+   "lead_years": 5.4,
+   "doc_id": "7423534"
+  },
+  {
+   "code": "603822",
+   "name_in_doc": "嘉澳环保",
+   "window": [
+    "2019-01-14",
+    "2019-02-15"
+   ],
+   "first_in_top100": "2019-01",
+   "decision_published": "2021-12-06",
+   "lead_years": 2.8,
+   "doc_id": "1608698"
+  },
+  {
+   "code": "002647",
+   "name_in_doc": "仁东控股",
+   "window": [
+    "2019-06-03",
+    "2020-12-29"
+   ],
+   "first_in_top100": "2020-01",
+   "decision_published": "2021-09-23",
+   "lead_years": 1.6,
+   "doc_id": "1496811"
+  }
+ ],
+ "examples_rule": "for each year 2016-2020, the flagged scheme with the earliest first flag; stocks in the registered forward-test list are skipped"
+}

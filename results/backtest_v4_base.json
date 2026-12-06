@@ -1,0 +1,122 @@
+{
+ "featset": "base",
+ "features": [
+  "r20",
+  "r60",
+  "r120",
+  "xr60",
+  "r2_60",
+  "ivol60",
+  "turn20",
+  "turn_ratio",
+  "amihud60",
+  "lu20",
+  "lu60",
+  "close_high20",
+  "on_mean20",
+  "smooth60",
+  "ac1_60",
+  "pv_corr60",
+  "dd120",
+  "log_fmcap",
+  "log_price",
+  "hold_chg",
+  "hold_chg_prev",
+  "hold_dec_streak",
+  "n_lhb_3m",
+  "lhb_net_3m"
+ ],
+ "train_pos": {
+  "2016": 652,
+  "2017": 832,
+  "2018": 1254,
+  "2019": 1423,
+  "2020": 1488,
+  "2021": 1563,
+  "2022": 1688,
+  "2023": 1804,
+  "2024": 2165,
+  "2025": 3401,
+  "2026": 3432
+ },
+ "results": {
+  "mature_2016_2020": {
+   "asof": {
+    "lift": 2.14,
+    "lift_ci95": [
+     1.65,
+     2.65
+    ],
+    "size_neutral_lift": 2.23,
+    "auc": 0.624,
+    "crash_ratio": 2.46,
+    "months": 60,
+    "pos_stock_months": 1755
+   },
+   "cv_case": {
+    "lift": 4.52,
+    "lift_ci95": [
+     3.85,
+     5.23
+    ],
+    "size_neutral_lift": 4.07,
+    "auc": 0.681,
+    "crash_ratio": 2.35,
+    "months": 60,
+    "pos_stock_months": 1755
+   }
+  },
+  "full_2016_2022": {
+   "asof": {
+    "lift": 2.06,
+    "lift_ci95": [
+     1.56,
+     2.57
+    ],
+    "size_neutral_lift": 2.11,
+    "auc": 0.604,
+    "crash_ratio": 2.65,
+    "months": 84,
+    "pos_stock_months": 2083
+   },
+   "cv_case": {
+    "lift": 4.55,
+    "lift_ci95": [
+     3.89,
+     5.24
+    ],
+    "size_neutral_lift": 4.04,
+    "auc": 0.687,
+    "crash_ratio": 2.0,
+    "months": 84,
+    "pos_stock_months": 2083
+   }
+  }
+ },
+ "mean_gain_share": {
+  "lu20": 0.2095,
+  "n_lhb_3m": 0.1718,
+  "lu60": 0.0663,
+  "log_fmcap": 0.0647,
+  "amihud60": 0.0548,
+  "r2_60": 0.0531,
+  "log_price": 0.048,
+  "hold_dec_streak": 0.0374,
+  "turn20": 0.0293,
+  "close_high20": 0.029,
+  "turn_ratio": 0.0263,
+  "r120": 0.0261,
+  "hold_chg": 0.0248,
+  "hold_chg_prev": 0.0224,
+  "ivol60": 0.0203,
+  "dd120": 0.0157,
+  "r60": 0.0151,
+  "pv_corr60": 0.0141,
+  "on_mean20": 0.0141,
+  "ac1_60": 0.0133,
+  "smooth60": 0.0129,
+  "lhb_net_3m": 0.0117,
+  "xr60": 0.0104,
+  "r20": 0.009
+ }
+}

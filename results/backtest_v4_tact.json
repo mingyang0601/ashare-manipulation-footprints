@@ -1,0 +1,116 @@
+{
+ "featset": "tact",
+ "features": [
+  "turn_sum60",
+  "absorb60",
+  "shake20",
+  "pullback_lv60",
+  "lshadow20",
+  "ushadow20",
+  "amp20",
+  "osc60",
+  "heavydown20",
+  "chip_width90",
+  "profit_ratio",
+  "flatvol20",
+  "zhaban20",
+  "gapfade20",
+  "closehigh20x",
+  "lu_streak60",
+  "vspike20",
+  "ld60",
+  "relturn20",
+  "log_fmcap",
+  "log_price"
+ ],
+ "train_pos": {
+  "2016": 652,
+  "2017": 832,
+  "2018": 1254,
+  "2019": 1423,
+  "2020": 1488,
+  "2021": 1563,
+  "2022": 1688,
+  "2023": 1804,
+  "2024": 2165,
+  "2025": 3401,
+  "2026": 3432
+ },
+ "results": {
+  "mature_2016_2020": {
+   "asof": {
+    "lift": 1.93,
+    "lift_ci95": [
+     1.48,
+     2.44
+    ],
+    "size_neutral_lift": 2.04,
+    "auc": 0.601,
+    "crash_ratio": 2.16,
+    "months": 60,
+    "pos_stock_months": 1755
+   },
+   "cv_case": {
+    "lift": 3.25,
+    "lift_ci95": [
+     2.77,
+     3.75
+    ],
+    "size_neutral_lift": 3.29,
+    "auc": 0.653,
+    "crash_ratio": 1.99,
+    "months": 60,
+    "pos_stock_months": 1755
+   }
+  },
+  "full_2016_2022": {
+   "asof": {
+    "lift": 1.75,
+    "lift_ci95": [
+     1.35,
+     2.18
+    ],
+    "size_neutral_lift": 1.85,
+    "auc": 0.59,
+    "crash_ratio": 2.6,
+    "months": 84,
+    "pos_stock_months": 2083
+   },
+   "cv_case": {
+    "lift": 3.15,
+    "lift_ci95": [
+     2.7,
+     3.65
+    ],
+    "size_neutral_lift": 3.13,
+    "auc": 0.635,
+    "crash_ratio": 1.72,
+    "months": 84,
+    "pos_stock_months": 2083
+   }
+  }
+ },
+ "mean_gain_share": {
+  "gapfade20": 0.1987,
+  "ld60": 0.0992,
+  "lu_streak60": 0.0848,
+  "pullback_lv60": 0.0778,
+  "log_fmcap": 0.077,
+  "heavydown20": 0.0547,
+  "zhaban20": 0.0513,
+  "log_price": 0.0509,
+  "shake20": 0.0425,
+  "lshadow20": 0.0371,
+  "flatvol20": 0.0326,
+  "profit_ratio": 0.0287,
+  "turn_sum60": 0.027,
+  "osc60": 0.0241,
+  "absorb60": 0.021,
+  "chip_width90": 0.0179,
+  "relturn20": 0.0172,
+  "amp20": 0.017,
+  "ushadow20": 0.0151,
+  "vspike20": 0.0147,
+  "closehigh20x": 0.0107
+ }
+}

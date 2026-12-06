@@ -1,0 +1,148 @@
+{
+ "featset": "manual",
+ "features": [
+  "r20",
+  "r60",
+  "r120",
+  "xr60",
+  "ivol60",
+  "turn20",
+  "turn_ratio",
+  "amihud60",
+  "lu20",
+  "lu60",
+  "close_high20",
+  "on_mean20",
+  "pv_corr60",
+  "dd120",
+  "log_fmcap",
+  "log_price",
+  "hold_chg",
+  "hold_chg_prev",
+  "hold_dec_streak",
+  "n_lhb_3m",
+  "lhb_net_3m",
+  "t10_person_n",
+  "t10_person_new",
+  "t10_person_multi",
+  "t10_newperson_multi",
+  "pledge_ratio",
+  "pledge_chg6m",
+  "unlock_next3m",
+  "placement_12m",
+  "lockup_end_6m",
+  "turn_sum60",
+  "absorb60",
+  "shake20",
+  "pullback_lv60",
+  "lshadow20",
+  "ushadow20",
+  "amp20",
+  "osc60",
+  "heavydown20",
+  "chip_width90",
+  "profit_ratio",
+  "flatvol20",
+  "zhaban20",
+  "gapfade20",
+  "closehigh20x",
+  "lu_streak60",
+  "vspike20",
+  "ld60",
+  "relturn20"
+ ],
+ "train_pos": {
+  "2016": 652,
+  "2017": 832,
+  "2018": 1254,
+  "2019": 1423,
+  "2020": 1488,
+  "2021": 1563,
+  "2022": 1688,
+  "2023": 1804,
+  "2024": 2165,
+  "2025": 3401,
+  "2026": 3432
+ },
+ "results": {
+  "mature_2016_2020": {
+   "asof": {
+    "lift": 1.85,
+    "lift_ci95": [
+     1.44,
+     2.31
+    ],
+    "size_neutral_lift": 1.84,
+    "auc": 0.606,
+    "crash_ratio": 2.88,
+    "months": 60,
+    "pos_stock_months": 1755
+   },
+   "cv_case": {
+    "lift": 3.29,
+    "lift_ci95": [
+     2.84,
+     3.81
+    ],
+    "size_neutral_lift": 3.33,
+    "auc": 0.664,
+    "crash_ratio": 2.22,
+    "months": 60,
+    "pos_stock_months": 1755
+   }
+  },
+  "full_2016_2022": {
+   "asof": {
+    "lift": 1.8,
+    "lift_ci95": [
+     1.41,
+     2.24
+    ],
+    "size_neutral_lift": 1.81,
+    "auc": 0.599,
+    "crash_ratio": 2.91,
+    "months": 84,
+    "pos_stock_months": 2083
+   },
+   "cv_case": {
+    "lift": 3.08,
+    "lift_ci95": [
+     2.62,
+     3.55
+    ],
+    "size_neutral_lift": 3.1,
+    "auc": 0.645,
+    "crash_ratio": 1.8,
+    "months": 84,
+    "pos_stock_months": 2083
+   }
+  }
+ },
+ "mean_gain_share": {
+  "lockup_end_6m": 0.1446,
+  "gapfade20": 0.0954,
+  "placement_12m": 0.0917,
+  "unlock_next3m": 0.0626,
+  "log_fmcap": 0.0463,
+  "log_price": 0.0393,
+  "amihud60": 0.0364,
+  "n_lhb_3m": 0.036,
+  "lu20": 0.0261,
+  "ld60": 0.0213,
+  "lshadow20": 0.0205,
+  "t10_person_n": 0.0192,
+  "shake20": 0.0174,
+  "turn_ratio": 0.0171,
+  "r120": 0.0165,
+  "turn_sum60": 0.0156,
+  "t10_person_multi": 0.0154,
+  "heavydown20": 0.0142,
+  "pledge_ratio": 0.014,
+  "lu_streak60": 0.0138,
+  "t10_newperson_multi": 0.0137,
+  "pullback_lv60": 0.0128,
+  "t10_person_new": 0.0124,
+  "hold_chg": 0.0115,
+  "lu60": 0.0113
+ }
+}
